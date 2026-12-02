@@ -1,0 +1,3082 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Dad</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Oswald:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* Core Arsenal colour palette & theme variables */
+    :root {
+      --arsenal-red: #db0007;
+      --arsenal-crimson: #dc2626;
+      --arsenal-oxblood: #6e0407;
+      --arsenal-gold: #f5c518;
+      --arsenal-gold-bright: #facc15;
+      --arsenal-cream: #fff8e7;
+      --pitch-dark: #07090f;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #07090f;
+      color: #ffffff;
+      overflow-x: hidden;
+      text-align: center;
+    }
+
+    /* Stadium atmosphere backdrop and subtle floodlight sweep */
+    .stadium-bg {
+      background:
+        radial-gradient(circle at 50% 0%, rgba(219, 0, 7, 0.16), transparent 52%),
+        linear-gradient(180deg, #0b0d14 0%, #07090f 55%, #030407 100%);
+    }
+
+    .floodlight-sweep {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      background: linear-gradient(
+        115deg,
+        transparent 25%,
+        rgba(245, 197, 24, 0.05) 45%,
+        rgba(255, 255, 255, 0.07) 50%,
+        rgba(219, 0, 7, 0.07) 55%,
+        transparent 75%
+      );
+      animation: floodSweep 9s ease-in-out infinite alternate;
+    }
+
+    @keyframes floodSweep {
+      0% { transform: translateX(-18%); }
+      100% { transform: translateX(18%); }
+    }
+
+    /* Birthday Splash Screen (#birthdaySplash) */
+    #birthdaySplash {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      overflow-y: auto;
+      background:
+        radial-gradient(circle at 50% 14%, rgba(219, 0, 7, 0.28), rgba(7, 9, 15, 0.96) 72%),
+        linear-gradient(180deg, #0c0e16 0%, #07090f 65%, #030407 100%);
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+    }
+
+    #birthdaySplash.splash-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    /* Dedicated DOM Streamer Ribbon Layer (#splashRibbonStage) */
+    #splashRibbonStage {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 65;
+    }
+
+    .splash-ribbon {
+      position: fixed;
+      top: -40px;
+      border-radius: 2px;
+      opacity: 1;
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.55),
+        0 1px 5px rgba(0, 0, 0, 0.28);
+      animation: ribbonDropSway linear infinite;
+    }
+
+    .splash-ribbon--metallic::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.45) 0%,
+        rgba(255, 255, 255, 0.05) 48%,
+        rgba(0, 0, 0, 0.18) 100%
+      );
+      pointer-events: none;
+    }
+
+    @keyframes ribbonDropSway {
+      0% {
+        transform: translate3d(0, -40px, 0) rotate(0deg) scaleX(1);
+      }
+      25% {
+        transform: translate3d(10px, 28vh, 0) rotate(12deg) scaleX(0.75);
+      }
+      50% {
+        transform: translate3d(-9px, 56vh, 0) rotate(-10deg) scaleX(1);
+      }
+      75% {
+        transform: translate3d(8px, 84vh, 0) rotate(9deg) scaleX(0.8);
+      }
+      100% {
+        transform: translate3d(0, 108vh, 0) rotate(0deg) scaleX(1);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .splash-ribbon {
+        animation: none;
+        top: 12%;
+        opacity: 0.55;
+      }
+      .floodlight-sweep {
+        animation: none;
+      }
+    }
+
+    /* Full-Screen Popper / Confetti Canvas (#poppersCanvas) */
+    #poppersCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 70;
+    }
+
+    .arsenal-display-font {
+      font-family: 'Oswald', 'Inter', sans-serif;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    /* Section banners and cards */
+    .arsenal-section-banner {
+      background: linear-gradient(135deg, #ffffff 0%, #fff5f5 65%, #ffe4e6 100%);
+      border-top: 4px solid #db0007;
+      border-bottom: 1px solid rgba(219, 0, 7, 0.2);
+      color: #111318;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.32);
+    }
+
+    .arsenal-card {
+      background: linear-gradient(180deg, #db0007 0%, #8f0308 100%);
+      border-top: 4px solid #ffffff;
+      border-right: 1px solid rgba(255, 255, 255, 0.22);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+      border-left: 1px solid rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.36);
+    }
+
+    .arsenal-card:hover {
+      box-shadow: 0 16px 34px rgba(219, 0, 7, 0.32);
+    }
+
+    .arsenal-card-white {
+      background: linear-gradient(180deg, #ffffff 0%, #fff7f7 100%);
+      border-top: 4px solid #db0007;
+      border-right: 1px solid rgba(219, 0, 7, 0.18);
+      border-bottom: 1px solid rgba(219, 0, 7, 0.18);
+      border-left: 1px solid rgba(219, 0, 7, 0.18);
+      color: #111318;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.34);
+    }
+
+    .arsenal-card-white:hover {
+      box-shadow: 0 16px 34px rgba(219, 0, 7, 0.22);
+    }
+
+    .arsenal-card-dark {
+      background: linear-gradient(180deg, rgba(28, 5, 9, 0.96) 0%, rgba(12, 4, 6, 0.98) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-top: 4px solid #db0007;
+      color: #ffffff;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
+    }
+
+    .pitch-field {
+      background:
+        repeating-linear-gradient(
+          0deg,
+          rgba(38, 6, 10, 0.65) 0px,
+          rgba(38, 6, 10, 0.65) 36px,
+          rgba(14, 4, 6, 0.78) 36px,
+          rgba(14, 4, 6, 0.78) 72px
+        );
+      border: 2px solid rgba(255, 255, 255, 0.28);
+    }
+
+    /* Square red-and-gold Arsenal matchday control buttons for Menu & Close */
+    .clubhouse-square-btn {
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0) 46%),
+        linear-gradient(155deg, #ef0710 0%, #c4040b 58%, #7a0207 100%);
+      border: 1.5px solid #facc15;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.35),
+        inset 0 -2px 4px rgba(35, 1, 3, 0.65),
+        0 6px 16px rgba(0, 0, 0, 0.45),
+        0 0 0 1px rgba(250, 204, 21, 0.2);
+      transition: transform 0.16s ease, filter 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .clubhouse-square-btn:hover {
+      filter: brightness(1.1);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.45),
+        inset 0 -2px 4px rgba(35, 1, 3, 0.65),
+        0 8px 20px rgba(219, 0, 7, 0.38),
+        0 0 12px rgba(250, 204, 21, 0.28);
+    }
+
+    .clubhouse-square-btn:active {
+      transform: scale(0.96);
+    }
+  </style>
+</head>
+<body class="stadium-bg antialiased selection:bg-[#db0007] selection:text-[#fff8e7]">
+  <div class="floodlight-sweep" aria-hidden="true"></div>
+
+  <!-- Dedicated DOM Streamer Ribbon Layer (#splashRibbonStage) -->
+  <div id="splashRibbonStage" aria-hidden="true"></div>
+
+  <!-- Full-Screen Canvas Popper / Confetti Burst (#poppersCanvas) -->
+  <canvas id="poppersCanvas" aria-hidden="true"></canvas>
+
+  <!-- =========================================================================
+       1. BIRTHDAY SPLASH (#birthdaySplash)
+       ========================================================================= -->
+  <section id="birthdaySplash" role="dialog" aria-modal="true" aria-labelledby="splashTitle">
+    <div class="relative z-10 w-full max-w-4xl rounded-3xl border-2 border-[#f5c518]/75 bg-[#190508]/95 p-5 sm:p-8 shadow-2xl text-center">
+      <div class="flex flex-col items-center justify-center">
+        <h1 id="splashTitle" class="arsenal-display-font mt-1 flex flex-col items-center justify-center text-center leading-tight drop-shadow-[0_4px_14px_rgba(0,0,0,0.75)]">
+          <span class="text-2xl sm:text-4xl font-black tracking-[0.12em] text-white">The</span>
+          <span class="mt-0.5 text-3xl sm:text-5xl md:text-6xl font-black tracking-[0.05em] text-white">
+            <span class="text-[#c4040b]">Arsenal</span> Archive
+          </span>
+        </h1>
+      </div>
+
+      <p class="mt-2.5 text-center text-xs sm:text-sm font-extrabold uppercase tracking-[0.18em] text-[#f5c518]">
+        59th Birthday Tribute • Happy Birthday Dad
+      </p>
+
+      <!-- Back of Arsenal Football Shirt (PED #59) -->
+      <div class="mx-auto mt-3 mb-3 flex flex-col items-center">
+        <div class="relative w-64 sm:w-80 drop-shadow-[0_14px_28px_rgba(0,0,0,0.7)]">
+          <svg viewBox="0 0 220 210" class="w-full h-auto overflow-visible" role="img" aria-label="Back of Arsenal red and white football shirt with name PED and number 59">
+            <defs>
+              <linearGradient id="arsenalRedTorso" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#e50914" />
+                <stop offset="55%" stop-color="#c4040b" />
+                <stop offset="100%" stop-color="#7c0207" />
+              </linearGradient>
+              <linearGradient id="arsenalWhiteSleeve" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#ffffff" />
+                <stop offset="70%" stop-color="#f8fafc" />
+                <stop offset="100%" stop-color="#cbd5e1" />
+              </linearGradient>
+            </defs>
+
+            <!-- Left White Sleeve -->
+            <path
+              d="M66 34 L16 64 L36 106 L74 84 Z"
+              fill="url(#arsenalWhiteSleeve)"
+              stroke="#e2e8f0"
+              stroke-width="2"
+              stroke-linejoin="round"
+            />
+            <path d="M23 59 L39 104 L28 110 L12 66 Z" fill="#db0007" />
+
+            <!-- Right White Sleeve -->
+            <path
+              d="M154 34 L204 64 L184 106 L146 84 Z"
+              fill="url(#arsenalWhiteSleeve)"
+              stroke="#e2e8f0"
+              stroke-width="2"
+              stroke-linejoin="round"
+            />
+            <path d="M197 59 L181 104 L192 110 L208 66 Z" fill="#db0007" />
+
+            <!-- Main Red Shirt Torso -->
+            <path
+              d="M66 34 L86 26 L134 26 L154 34 L154 196 L66 196 Z"
+              fill="url(#arsenalRedTorso)"
+              stroke="#facc15"
+              stroke-width="1.5"
+              stroke-opacity="0.45"
+              stroke-linejoin="round"
+            />
+
+            <!-- Back Collar Band -->
+            <path d="M84 26 Q110 31 136 26 L136 33 Q110 38 84 33 Z" fill="#190508" />
+            <path d="M84 26 Q110 31 136 26" fill="none" stroke="#facc15" stroke-width="2.75" stroke-linecap="round" />
+
+            <!-- Shirt Name: PED -->
+            <text
+              x="110"
+              y="72"
+              text-anchor="middle"
+              fill="#ffffff"
+              font-family="Oswald, Inter, sans-serif"
+              font-size="23"
+              font-weight="700"
+              letter-spacing="5"
+              stroke="#450205"
+              stroke-width="0.7"
+            >PED</text>
+
+            <!-- Shirt Squad Number: 59 -->
+            <text
+              x="110"
+              y="148"
+              text-anchor="middle"
+              fill="#ffffff"
+              font-family="Oswald, Inter, sans-serif"
+              font-size="68"
+              font-weight="700"
+              letter-spacing="2"
+              stroke="#450205"
+              stroke-width="1.4"
+            >59</text>
+
+            <!-- Shirt Bottom Hem Inscription -->
+            <text
+              x="110"
+              y="185"
+              text-anchor="middle"
+              fill="#fff8e7"
+              font-family="Oswald, Inter, sans-serif"
+              font-size="7"
+              font-weight="700"
+              letter-spacing="1.4"
+              opacity="0.92"
+            >1ST DEC 1967 EST</text>
+          </svg>
+        </div>
+      </div>
+
+      <h2 class="mt-4 text-2xl sm:text-3xl font-extrabold text-white">
+        Happy Birthday Dad — 59th Tribute!
+      </h2>
+
+      <p class="mx-auto mt-3 max-w-3xl text-xs sm:text-sm leading-relaxed text-[#fff8e7]/90">
+        From Woolwich to Highbury and the Invincibles, then to Emirates Stadium—plus your own Arsenal Aura &amp; Attributes scouting report. Here is your personal Arsenal archive celebrating 59 years of a red and white life.
+      </p>
+
+      <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
+        <button
+          id="enterArchiveBtn"
+          type="button"
+          onclick="enterMainHub()"
+          class="rounded-2xl bg-gradient-to-r from-[#db0007] via-[#dc2626] to-[#991b1b] px-7 py-3.5 text-base font-extrabold text-[#fff8e7] border-2 border-[#facc15] shadow-lg hover:brightness-110 active:scale-[0.99] transition cursor-pointer"
+        >
+          Enter Archive →
+        </button>
+        <button
+          id="burstPoppersBtn"
+          type="button"
+          onclick="triggerCelebrationBurst()"
+          class="rounded-2xl bg-gradient-to-r from-[#db0007] via-[#dc2626] to-[#991b1b] px-5 py-3.5 text-sm font-extrabold text-[#fff8e7] border-2 border-[#facc15] shadow-lg hover:brightness-110 active:scale-[0.99] transition cursor-pointer"
+        >
+          Burst Ribbons &amp; Poppers
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       2. STICKY COMMAND BAR & CLUBHOUSE DRAWER (#burgerDrawer)
+       ========================================================================= -->
+  <header class="sticky top-0 z-30 border-b border-[#f5c518]/35 bg-[#120406]/95 backdrop-blur-md">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-2.5 sm:px-6">
+      <!-- Square Red-and-Gold Arsenal Menu Button -->
+      <div class="flex w-28 sm:w-36 items-center justify-start">
+        <button
+          id="openBurgerBtn"
+          type="button"
+          aria-label="Open Menu"
+          class="clubhouse-square-btn inline-flex h-14 w-14 sm:h-16 sm:w-16 shrink-0 flex-col items-center justify-center gap-1 rounded-xl p-1.5 text-white cursor-pointer"
+        >
+          <span class="flex flex-col justify-between h-3.5 w-4 sm:h-4 sm:w-5 shrink-0" aria-hidden="true">
+            <span class="block h-[2.5px] w-full rounded-full bg-white shadow-[0_1px_2px_rgba(0,0,0,0.45)]"></span>
+            <span class="block h-[2.5px] w-full rounded-full bg-[#facc15] shadow-[0_1px_2px_rgba(0,0,0,0.45)]"></span>
+            <span class="block h-[2.5px] w-full rounded-full bg-white shadow-[0_1px_2px_rgba(0,0,0,0.45)]"></span>
+          </span>
+          <span class="arsenal-display-font text-[10px] sm:text-[11px] font-bold leading-none tracking-[0.12em] text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.5)]">Menu</span>
+        </button>
+      </div>
+
+      <div class="flex-1 px-2 text-center leading-tight">
+        <div class="arsenal-display-font flex flex-col items-center justify-center leading-none text-center">
+          <span class="text-xs sm:text-sm font-black tracking-[0.14em] text-white">Happy Birthday Dad</span>
+          <span class="mt-0.5 text-base sm:text-lg font-black tracking-[0.04em]">
+            <span class="text-[#db0007]">Arsenal</span> <span class="text-white">Archive</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- Header Arsenal Shield Emblem -->
+      <div class="flex w-28 sm:w-36 items-center justify-end" aria-label="Arsenal FC Crest">
+        <span
+          class="inline-flex h-14 w-12 sm:h-16 sm:w-14 items-center justify-center shrink-0"
+          title="Arsenal Shield Crest"
+        >
+          <svg
+            viewBox="0 0 120 144"
+            class="h-full w-full overflow-visible drop-shadow-[0_3px_8px_rgba(0,0,0,0.5)]"
+            role="img"
+            aria-label="Arsenal shield crest with navy and white stripes, gold trim, Arsenal lettering, and cannon"
+          >
+            <defs>
+              <clipPath id="headerShieldClip">
+                <path d="M14 11 Q60 2 106 11 C106 72 85 110 60 131 C35 110 14 72 14 11 Z" />
+              </clipPath>
+            </defs>
+            <path
+              d="M10 8 Q60 -1 110 8 C110 74 87 114 60 136 C33 114 10 74 10 8 Z"
+              fill="#9a7d3b"
+            />
+            <g clip-path="url(#headerShieldClip)">
+              <rect x="10" y="0" width="50" height="140" fill="#e6000a" />
+              <rect x="60" y="0" width="50" height="140" fill="#b80008" />
+              <path d="M13 10 H26 L20 110 L13 92 Z" fill="#ffffff" />
+              <path d="M13 10 H19 L15 96 L13 88 Z" fill="#091c4a" />
+              <path d="M107 10 H94 L100 110 L107 92 Z" fill="#ffffff" />
+              <path d="M107 10 H101 L105 96 L107 88 Z" fill="#091c4a" />
+              <g fill="#9a7d3b" stroke="#ffffff" stroke-width="2" stroke-linejoin="round">
+                <path d="M29 72 H87 L90 69 H97 V80 H90 L87 77 H54 L36 96 H27 L44 77 H29 Z" />
+                <circle cx="59" cy="83" r="15.5" fill="#9a7d3b" stroke="#ffffff" stroke-width="2.4" />
+                <circle cx="59" cy="83" r="4.5" fill="#9a7d3b" stroke="#ffffff" stroke-width="2" />
+                <line x1="59" y1="67.5" x2="59" y2="98.5" stroke="#ffffff" stroke-width="1.9" />
+                <line x1="43.5" y1="83" x2="74.5" y2="83" stroke="#ffffff" stroke-width="1.9" />
+                <line x1="48" y1="72.5" x2="70" y2="93.5" stroke="#ffffff" stroke-width="1.9" />
+                <line x1="70" y1="72.5" x2="48" y2="93.5" stroke="#ffffff" stroke-width="1.9" />
+              </g>
+              <text
+                x="60"
+                y="54"
+                text-anchor="middle"
+                fill="#ffffff"
+                stroke="#8f7232"
+                stroke-width="2.5"
+                paint-order="stroke fill"
+                font-family="Oswald, Inter, sans-serif"
+                font-size="28"
+                font-weight="700"
+                letter-spacing="0.4"
+              >Arsenal</text>
+            </g>
+          </svg>
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Clubhouse Drawer Backdrop & Panel -->
+  <div id="burgerBackdrop" class="fixed inset-0 z-40 hidden bg-black/75 backdrop-blur-xs"></div>
+  <aside
+    id="burgerDrawer"
+    aria-label="Arsenal Menu"
+    class="fixed top-0 right-0 z-50 h-full w-full max-w-md translate-x-full overflow-y-auto border-l-2 border-[#f5c518] bg-gradient-to-b from-[#1a0508] via-[#120406] to-[#080304] p-5 shadow-2xl transition-transform duration-300"
+  >
+    <div class="relative flex items-center justify-between border-b border-[#f5c518]/35 pb-3.5 min-h-[3.25rem]">
+      <!-- Left Arsenal Shield Crest in Clubhouse Drawer -->
+      <span
+        class="relative z-10 inline-flex h-11 w-9 sm:h-12 sm:w-10 shrink-0 items-center justify-center"
+        title="Arsenal Shield Crest"
+      >
+        <svg
+          viewBox="0 0 120 144"
+          class="h-full w-full overflow-visible drop-shadow-[0_3px_8px_rgba(0,0,0,0.5)]"
+          role="img"
+          aria-label="Arsenal shield crest with navy and white stripes, gold trim, Arsenal lettering, and cannon"
+        >
+          <defs>
+            <clipPath id="drawerShieldClip">
+              <path d="M14 11 Q60 2 106 11 C106 72 85 110 60 131 C35 110 14 72 14 11 Z" />
+            </clipPath>
+          </defs>
+          <path
+            d="M10 8 Q60 -1 110 8 C110 74 87 114 60 136 C33 114 10 74 10 8 Z"
+            fill="#9a7d3b"
+          />
+          <g clip-path="url(#drawerShieldClip)">
+            <rect x="10" y="0" width="50" height="140" fill="#e6000a" />
+            <rect x="60" y="0" width="50" height="140" fill="#b80008" />
+            <path d="M13 10 H26 L20 110 L13 92 Z" fill="#ffffff" />
+            <path d="M13 10 H19 L15 96 L13 88 Z" fill="#091c4a" />
+            <path d="M107 10 H94 L100 110 L107 92 Z" fill="#ffffff" />
+            <path d="M107 10 H101 L105 96 L107 88 Z" fill="#091c4a" />
+            <g fill="#9a7d3b" stroke="#ffffff" stroke-width="2" stroke-linejoin="round">
+              <path d="M29 72 H87 L90 69 H97 V80 H90 L87 77 H54 L36 96 H27 L44 77 H29 Z" />
+              <circle cx="59" cy="83" r="15.5" fill="#9a7d3b" stroke="#ffffff" stroke-width="2.4" />
+              <circle cx="59" cy="83" r="4.5" fill="#9a7d3b" stroke="#ffffff" stroke-width="2" />
+              <line x1="59" y1="67.5" x2="59" y2="98.5" stroke="#ffffff" stroke-width="1.9" />
+              <line x1="43.5" y1="83" x2="74.5" y2="83" stroke="#ffffff" stroke-width="1.9" />
+              <line x1="48" y1="72.5" x2="70" y2="93.5" stroke="#ffffff" stroke-width="1.9" />
+              <line x1="70" y1="72.5" x2="48" y2="93.5" stroke="#ffffff" stroke-width="1.9" />
+            </g>
+            <text
+              x="60"
+              y="54"
+              text-anchor="middle"
+              fill="#ffffff"
+              stroke="#8f7232"
+              stroke-width="2.5"
+              paint-order="stroke fill"
+              font-family="Oswald, Inter, sans-serif"
+              font-size="28"
+              font-weight="700"
+              letter-spacing="0.4"
+            >Arsenal</text>
+          </g>
+        </svg>
+      </span>
+
+      <h2 class="pointer-events-none absolute inset-x-12 text-center text-xl font-black tracking-wide text-white drop-shadow-[0_2px_8px_rgba(219,0,7,0.55)]">Arsenal Clubhouse</h2>
+
+      <!-- Matching Square Red-and-Gold Close Button -->
+      <button
+        id="closeBurgerBtn"
+        type="button"
+        aria-label="Close Arsenal Menu"
+        class="clubhouse-square-btn relative z-10 inline-flex h-12 w-12 sm:h-14 sm:w-14 shrink-0 flex-col items-center justify-center gap-0.5 rounded-xl p-1.5 text-white cursor-pointer"
+      >
+        <span class="text-base sm:text-lg font-black leading-none text-[#facc15] drop-shadow-[0_1px_2px_rgba(0,0,0,0.55)]" aria-hidden="true">✕</span>
+        <span class="arsenal-display-font text-[9px] sm:text-[10px] font-bold leading-none tracking-[0.12em] text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.5)]">Close</span>
+      </button>
+    </div>
+
+    <div class="mt-4 flex flex-col gap-3 min-h-[calc(100%-4.5rem)]">
+      <button
+        id="replayBirthdayBtn"
+        type="button"
+        class="w-full rounded-2xl bg-gradient-to-r from-[#db0007] via-[#b91c1c] to-[#7f0308] px-4 py-3.5 text-sm font-extrabold text-white border-2 border-[#facc15] shadow-lg hover:brightness-110 active:scale-[0.99] transition cursor-pointer"
+      >
+        Replay 59th Birthday Pop-Up
+      </button>
+
+      <!-- Drawer Section Navigation -->
+      <div class="flex-1 grid grid-cols-2 auto-rows-fr gap-2.5 pb-1">
+        <button type="button" data-nav-view="view-home" class="drawer-nav-btn flex items-center justify-center rounded-2xl bg-gradient-to-b from-[#db0007] to-[#7c0207] px-3.5 py-3 text-center text-xs sm:text-sm font-extrabold text-white border border-[#facc15]/60 hover:border-[#facc15] hover:brightness-110 active:scale-[0.99] transition cursor-pointer">Arsenal Home</button>
+        <button type="button" data-nav-view="view-scout" class="drawer-nav-btn flex items-center justify-center rounded-2xl bg-gradient-to-b from-[#f5c518] to-[#b45309] px-3.5 py-3 text-center text-xs sm:text-sm font-black text-[#120406] border border-white hover:brightness-110 active:scale-[0.99] transition cursor-pointer">Arsenal Aura &amp; Attributes</button>
+        <button type="button" data-nav-view="view-arena" class="drawer-nav-btn flex items-center justify-center rounded-2xl bg-gradient-to-b from-[#db0007] to-[#7c0207] px-3.5 py-3 text-center text-xs sm:text-sm font-extrabold text-white border border-[#facc15]/60 hover:border-[#facc15] hover:brightness-110 active:scale-[0.99] transition cursor-pointer">Arsenal Arena</button>
+        <button type="button" data-nav-view="view-action" class="drawer-nav-btn flex items-center justify-center rounded-2xl bg-gradient-to-b from-[#db0007] to-[#7c0207] px-3.5 py-3 text-center text-xs sm:text-sm font-extrabold text-white border border-[#facc15]/60 hover:border-[#facc15] hover:brightness-110 active:scale-[0.99] transition cursor-pointer">Arsenal Action</button>
+        <button type="button" data-nav-view="view-arcade" class="drawer-nav-btn flex items-center justify-center rounded-2xl bg-gradient-to-b from-[#db0007] to-[#7c0207] px-3.5 py-3 text-center text-xs sm:text-sm font-extrabold text-white border border-[#facc15]/60 hover:border-[#facc15] hover:brightness-110 active:scale-[0.99] transition cursor-pointer">Arsenal Arcade</button>
+        <button type="button" data-nav-view="view-audio" class="drawer-nav-btn flex items-center justify-center rounded-2xl bg-gradient-to-b from-[#db0007] to-[#7c0207] px-3.5 py-3 text-center text-xs sm:text-sm font-extrabold text-white border border-[#facc15]/60 hover:border-[#facc15] hover:brightness-110 active:scale-[0.99] transition cursor-pointer">Arsenal Audio</button>
+        <button type="button" data-nav-view="view-analysis" class="drawer-nav-btn flex items-center justify-center rounded-2xl bg-gradient-to-b from-[#db0007] to-[#7c0207] px-3.5 py-3 text-center text-xs sm:text-sm font-extrabold text-white border border-[#facc15]/60 hover:border-[#facc15] hover:brightness-110 active:scale-[0.99] transition cursor-pointer">Arsenal Analysis</button>
+        <button type="button" data-nav-view="view-accolades" class="drawer-nav-btn flex items-center justify-center rounded-2xl bg-gradient-to-b from-[#db0007] to-[#7c0207] px-3.5 py-3 text-center text-xs sm:text-sm font-extrabold text-white border border-[#facc15]/60 hover:border-[#facc15] hover:brightness-110 active:scale-[0.99] transition cursor-pointer">Arsenal Accolades</button>
+        <button type="button" data-nav-view="view-articles" class="drawer-nav-btn flex items-center justify-center rounded-2xl bg-gradient-to-b from-[#db0007] to-[#7c0207] px-3.5 py-3 text-center text-xs sm:text-sm font-extrabold text-white border border-[#facc15]/60 hover:border-[#facc15] hover:brightness-110 active:scale-[0.99] transition cursor-pointer">Arsenal Articles</button>
+        <button type="button" data-nav-view="view-academy" class="drawer-nav-btn flex items-center justify-center rounded-2xl bg-gradient-to-b from-[#db0007] to-[#7c0207] px-3.5 py-3 text-center text-xs sm:text-sm font-extrabold text-white border border-[#facc15]/60 hover:border-[#facc15] hover:brightness-110 active:scale-[0.99] transition cursor-pointer">Arsenal Academy</button>
+        <button type="button" data-nav-view="view-archive" class="drawer-nav-btn flex items-center justify-center rounded-2xl bg-gradient-to-b from-[#db0007] to-[#7c0207] px-3.5 py-3 text-center text-xs sm:text-sm font-extrabold text-white border border-[#facc15]/60 hover:border-[#facc15] hover:brightness-110 active:scale-[0.99] transition cursor-pointer">Arsenal Archive</button>
+        <button type="button" data-nav-view="view-alphabet" class="drawer-nav-btn flex items-center justify-center rounded-2xl bg-gradient-to-b from-[#db0007] to-[#7c0207] px-3.5 py-3 text-center text-xs sm:text-sm font-extrabold text-white border border-[#facc15]/60 hover:border-[#facc15] hover:brightness-110 active:scale-[0.99] transition cursor-pointer">Arsenal A–Z</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- =========================================================================
+       3. MAIN ARCHIVE (#main-hub)
+       ========================================================================= -->
+  <main id="main-hub" class="relative z-10 mx-auto max-w-7xl px-3 py-5 sm:px-6 sm:py-8 text-center">
+    <!-- HOME HUB (#view-home) -->
+    <section id="view-home" class="archive-view space-y-6 text-center">
+      <div class="arsenal-card-white mx-auto max-w-4xl rounded-3xl px-5 py-4 sm:px-7 sm:py-5 text-center">
+        <div class="flex flex-col items-center justify-center text-center">
+          <div class="inline-flex items-center justify-center gap-2 rounded-full bg-[#db0007] px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider text-white">
+            <span class="h-2 w-2 rounded-full bg-[#f5c518]"></span>
+            <span>Happy Birthday Dad • 59th Tribute</span>
+          </div>
+          <h1 class="arsenal-display-font mt-2.5 text-3xl sm:text-5xl font-bold text-[#111318] text-center">
+            The <span class="text-[#db0007]">Arsenal</span> Archive
+          </h1>
+          <p class="mx-auto mt-1.5 max-w-2xl text-sm sm:text-base text-[#374151] text-center">
+            Celebrating 59 years of red and white heritage from Woolwich to Highbury and Emirates Stadium.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <button type="button" data-nav-view="view-scout" class="arsenal-card rounded-2xl p-5 flex flex-col items-center justify-center text-center border-2 border-[#facc15] transition hover:-translate-y-0.5 cursor-pointer">
+          <div class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#facc15] text-[#120406] shadow-xs">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <path d="M20 20l-3.5-3.5M11 8v6M8 11h6" stroke-linecap="round" />
+            </svg>
+          </div>
+          <span class="mt-2 inline-block rounded-full bg-[#190508] px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-[#facc15] border border-[#facc15]/50">Arsenal Aura • Ped’s Scouting Report</span>
+          <h2 class="mt-1.5 text-lg font-black text-white text-center">Arsenal Aura &amp; Attributes</h2>
+          <p class="mt-1 text-xs sm:text-sm text-white/90 text-center">Answer 7 easy Sunday League questions or set your 5 Arsenal Attributes to get your player twin and Sunday coaching tips.</p>
+        </button>
+
+        <button type="button" data-nav-view="view-arena" class="arsenal-card rounded-2xl p-5 flex flex-col items-center justify-center text-center transition hover:-translate-y-0.5 cursor-pointer">
+          <div class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-white text-[#db0007] shadow-xs">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M8 5.5v13l11-6.5-11-6.5z" />
+            </svg>
+          </div>
+          <h2 class="mt-3 text-lg font-black text-white text-center">Arsenal Arena</h2>
+          <p class="mt-1 text-xs sm:text-sm text-white/90 text-center">Start with top Arsenal goals, best free kicks, penalties and memorable moments.</p>
+        </button>
+
+        <button type="button" data-nav-view="view-action" class="arsenal-card rounded-2xl p-5 flex flex-col items-center justify-center text-center transition hover:-translate-y-0.5 cursor-pointer">
+          <div class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-white text-[#db0007] shadow-xs">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 7v5l3.5 2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <h2 class="mt-3 text-lg font-black text-white text-center">Arsenal Action</h2>
+          <p class="mt-1 text-xs sm:text-sm text-white/90 text-center">Arsenal alerts, upcoming fixtures table, and Premier League table snapshot.</p>
+        </button>
+
+        <button type="button" data-nav-view="view-arcade" class="arsenal-card rounded-2xl p-5 flex flex-col items-center justify-center text-center transition hover:-translate-y-0.5 cursor-pointer">
+          <div class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-white text-[#db0007] shadow-xs">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <rect x="3" y="6" width="18" height="12" rx="4" />
+              <path d="M8 10v4M6 12h4M15.5 11h.01M18 13h.01" stroke-linecap="round" />
+            </svg>
+          </div>
+          <h2 class="mt-3 text-lg font-black text-white text-center">Arsenal Arcade</h2>
+          <p class="mt-1 text-xs sm:text-sm text-white/90 text-center">Arsenal arcade challenges: Trivia, Guess, Lineup, Shootout, Free-Kick &amp; Memory.</p>
+        </button>
+
+        <button type="button" data-nav-view="view-audio" class="arsenal-card rounded-2xl p-5 flex flex-col items-center justify-center text-center transition hover:-translate-y-0.5 cursor-pointer">
+          <div class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-white text-[#db0007] shadow-xs">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <path d="M4 14v-2a8 8 0 0 1 16 0v2" stroke-linecap="round" />
+              <rect x="3" y="13" width="4" height="6" rx="1.5" />
+              <rect x="17" y="13" width="4" height="6" rx="1.5" />
+            </svg>
+          </div>
+          <h2 class="mt-3 text-lg font-black text-white text-center">Arsenal Audio</h2>
+          <p class="mt-1 text-xs sm:text-sm text-white/90 text-center">Spoken matchday features and lesser-known Arsenal stories covering Title Runs, Highbury, and the Invincibles.</p>
+        </button>
+
+        <button type="button" data-nav-view="view-analysis" class="arsenal-card rounded-2xl p-5 flex flex-col items-center justify-center text-center transition hover:-translate-y-0.5 cursor-pointer">
+          <div class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-white text-[#db0007] shadow-xs">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="16" rx="2" />
+              <line x1="12" y1="4" x2="12" y2="20" />
+              <circle cx="12" cy="12" r="2.5" />
+            </svg>
+          </div>
+          <h2 class="mt-3 text-lg font-black text-white text-center">Arsenal Analysis</h2>
+          <p class="mt-1 text-xs sm:text-sm text-white/90 text-center">How Arsenal control territory, protect the back line, and create overloads out wide.</p>
+        </button>
+
+        <button type="button" data-nav-view="view-accolades" class="arsenal-card rounded-2xl p-5 flex flex-col items-center justify-center text-center transition hover:-translate-y-0.5 cursor-pointer">
+          <div class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-white text-[#db0007] shadow-xs">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <path d="M8 4h8v5a4 4 0 0 1-8 0V4zM6 6H4a2 2 0 0 0 2 2M18 6h2a2 2 0 0 1-2 2M12 13v4M8 20h8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <h2 class="mt-3 text-lg font-black text-white text-center">Arsenal Accolades</h2>
+          <p class="mt-1 text-xs sm:text-sm text-white/90 text-center">13 top-flight titles, a record 14 FA Cups, and the unbeaten 2003–04 Invincibles season.</p>
+        </button>
+
+        <button type="button" data-nav-view="view-articles" class="arsenal-card rounded-2xl p-5 flex flex-col items-center justify-center text-center transition hover:-translate-y-0.5 cursor-pointer">
+          <div class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-white text-[#db0007] shadow-xs">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <path d="M6 4h11a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2V6a2 2 0 0 1 1-2z" stroke-linejoin="round" />
+              <path d="M9 8h6M9 12h6M9 16h4" stroke-linecap="round" />
+            </svg>
+          </div>
+          <h2 class="mt-3 text-lg font-black text-white text-center">Arsenal Articles</h2>
+          <p class="mt-1 text-xs sm:text-sm text-white/90 text-center">Long-form features tracing Arsenal from Woolwich and Highbury's Marble Halls to Emirates Stadium.</p>
+        </button>
+
+        <button type="button" data-nav-view="view-academy" class="arsenal-card rounded-2xl p-5 flex flex-col items-center justify-center text-center transition hover:-translate-y-0.5 cursor-pointer">
+          <div class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-white text-[#db0007] shadow-xs">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <path d="M12 14l9-5-9-5-9 5 9 5z" stroke-linejoin="round" />
+              <path d="M6 12v5c0 1.66 2.69 3 6 3s6-1.34 6-3v-5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <h2 class="mt-3 text-lg font-black text-white text-center">Arsenal Academy</h2>
+          <p class="mt-1 text-xs sm:text-sm text-white/90 text-center">Spotlight on Hale End and academy graduates breaking into the Arsenal first team.</p>
+        </button>
+
+        <button type="button" data-nav-view="view-archive" class="arsenal-card-white rounded-2xl p-5 flex flex-col items-center justify-center text-center transition hover:-translate-y-0.5 cursor-pointer">
+          <div class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#db0007] text-white shadow-xs">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="5" rx="1.5" />
+              <path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9" stroke-linecap="round" />
+              <path d="M10 13h4" stroke-linecap="round" />
+            </svg>
+          </div>
+          <h2 class="mt-3 text-lg font-black text-[#111318] text-center">Arsenal Archive</h2>
+          <p class="mt-1 text-xs sm:text-sm text-[#4b5563] text-center">Year-by-year history from 1886 Woolwich and 1913 Highbury to the Emirates era.</p>
+        </button>
+
+        <button type="button" data-nav-view="view-alphabet" class="arsenal-card rounded-2xl p-5 flex flex-col items-center justify-center text-center transition hover:-translate-y-0.5 cursor-pointer">
+          <div class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-white text-[#db0007] shadow-xs">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <path d="M4 17l4.5-10L13 17M5.5 14h6" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M15 8h5l-5 8h5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <h2 class="mt-3 text-lg font-black text-white text-center">Arsenal A-Z</h2>
+          <p class="mt-1 text-xs sm:text-sm text-white/90 text-center">An A-to-Z guide to Arsenal legends, landmarks, and traditions with audio and quick answers.</p>
+        </button>
+      </div>
+    </section>
+
+    <!-- ACCOLADES (#view-accolades) -->
+    <section id="view-accolades" class="archive-view hidden space-y-6 text-center">
+      <div class="arsenal-section-banner rounded-3xl p-5 sm:p-6 text-center">
+        <div class="flex justify-center mb-2">
+          <button type="button" data-nav-view="view-home" class="rounded-xl bg-[#db0007] px-4 py-2 text-xs font-extrabold text-white border border-[#111318]/20 cursor-pointer">← Home</button>
+        </div>
+        <div class="text-center">
+          <span class="inline-block rounded-full bg-[#db0007] px-3 py-0.5 text-[11px] font-extrabold uppercase tracking-[0.18em] text-white">Honours &amp; Silverware</span>
+          <h2 class="arsenal-display-font mt-2 text-3xl sm:text-5xl font-bold text-[#111318] text-center"><span class="text-[#db0007]">Arsenal</span> Accolades</h2>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="arsenal-card rounded-2xl p-6 text-center">
+          <div class="text-4xl font-black text-[#facc15] text-center">13</div>
+          <h3 class="mt-2 text-lg font-extrabold text-white text-center">Top-Flight League Titles</h3>
+          <p class="mt-2 text-sm text-[#fff8e7]/80 text-center">From Herbert Chapman's 1930s dynasty and Bertie Mee's 1971 Double to George Graham's '89 &amp; '91 triumphs and Arsène Wenger's league crowns.</p>
+        </div>
+        <div class="arsenal-card rounded-2xl p-6 text-center">
+          <div class="text-4xl font-black text-[#facc15] text-center">14</div>
+          <h3 class="mt-2 text-lg font-extrabold text-white text-center">FA Cup Trophies</h3>
+          <p class="mt-2 text-sm text-[#fff8e7]/80 text-center">A record-setting cabinet of Wembley and Cardiff memories—Sunderland '73, West Ham '80, Wednesday '93, Chelsea '02, Southampton '03, United '05, and four wins between 2014 and 2020.</p>
+        </div>
+        <div class="arsenal-card rounded-2xl p-6 border-2 border-[#facc15] text-center">
+          <div class="text-4xl font-black text-[#facc15] text-center">38</div>
+          <h3 class="mt-2 text-lg font-extrabold text-white text-center">Unbeaten League Games (2003–04)</h3>
+          <p class="mt-2 text-sm text-[#fff8e7]/80 text-center">The Invincibles: 26 wins, 12 draws, 0 defeats across an entire Premier League season, clinched in front of the Clock End and capped with the solid gold trophy.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACADEMY (#view-academy) -->
+    <section id="view-academy" class="archive-view hidden space-y-6 text-center">
+      <div class="arsenal-section-banner rounded-3xl p-5 sm:p-6 text-center">
+        <div class="flex justify-center mb-2">
+          <button type="button" data-nav-view="view-home" class="rounded-xl bg-[#db0007] px-4 py-2 text-xs font-extrabold text-white border border-[#111318]/20 cursor-pointer">← Home</button>
+        </div>
+        <div class="text-center">
+          <span class="inline-block rounded-full bg-[#db0007] px-3 py-0.5 text-[11px] font-extrabold uppercase tracking-[0.18em] text-white">Hale End &amp; N5 Pathway</span>
+          <h2 class="arsenal-display-font mt-2 text-3xl sm:text-5xl font-bold text-[#111318] text-center"><span class="text-[#db0007]">Arsenal</span> Academy</h2>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="arsenal-card rounded-2xl p-5 flex flex-col items-center justify-between text-center">
+          <div class="flex flex-col items-center text-center">
+            <img
+              src="https://commons.wikimedia.org/wiki/Special:FilePath/Bukayo_Saka.jpg?width=400"
+              alt="Bukayo Saka"
+              onerror="this.onerror=null;this.src='https://placehold.co/240x240/190508/facc15?text=BUKAYO+SAKA';"
+              class="h-28 w-28 rounded-2xl object-cover object-top border-2 border-[#facc15] shadow-md mb-2 bg-[#190508]"
+            />
+            <span class="rounded-full bg-[#190508] px-2.5 py-1 text-xs font-bold text-[#facc15] border border-[#f5c518]/40">Arsenal Academy • Right Wing</span>
+            <h3 class="mt-3 text-xl font-black text-white text-center">Bukayo Saka</h3>
+            <p class="mt-2 text-sm text-white/85 text-center">Role &amp; Strength: Left-footed inverted winger and press-resistant creator with elite end-product, composure, and N5 heart.</p>
+          </div>
+          <button
+            type="button"
+            data-speak-note="Bukayo Saka came straight through the Arsenal Academy, lighting up the right flank with fearless dribbling, big-game goals, and pure North London pride."
+            class="mt-4 w-full rounded-xl bg-[#db0007] px-4 py-2.5 text-xs font-extrabold text-white border border-[#facc15]/70 hover:bg-[#b91c1c] cursor-pointer"
+          >
+            ▶ Arsenal Academy Note
+          </button>
+        </div>
+
+        <div class="arsenal-card rounded-2xl p-5 flex flex-col items-center justify-between text-center">
+          <div class="flex flex-col items-center text-center">
+            <img
+              src="https://commons.wikimedia.org/wiki/Special:FilePath/Emirates_Stadium_Arsenal.jpg?width=400"
+              alt="Ethan Nwaneri and Emirates spotlight"
+              onerror="this.onerror=null;this.src='https://placehold.co/240x240/190508/facc15?text=ETHAN+NWANERI';"
+              class="h-28 w-28 rounded-2xl object-cover object-center border-2 border-[#facc15] shadow-md mb-2 bg-[#190508]"
+            />
+            <span class="rounded-full bg-[#190508] px-2.5 py-1 text-xs font-bold text-[#facc15] border border-[#f5c518]/40">Arsenal Academy • Midfield</span>
+            <h3 class="mt-3 text-xl font-black text-white text-center">Ethan Nwaneri</h3>
+            <p class="mt-2 text-sm text-white/85 text-center">Role &amp; Strength: Sharp close control, low centre of gravity, venomous left peg, and bold between-the-lines movement.</p>
+          </div>
+          <button
+            type="button"
+            data-speak-note="Ethan Nwaneri plays with swagger beyond his years—tight footwork in traffic and a clean strike that gets the Clock End on its feet."
+            class="mt-4 w-full rounded-xl bg-[#db0007] px-4 py-2.5 text-xs font-extrabold text-white border border-[#facc15]/70 hover:bg-[#b91c1c] cursor-pointer"
+          >
+            ▶ Arsenal Academy Note
+          </button>
+        </div>
+
+        <div class="arsenal-card rounded-2xl p-5 flex flex-col items-center justify-between text-center">
+          <div class="flex flex-col items-center text-center">
+            <img
+              src="https://commons.wikimedia.org/wiki/Special:FilePath/1_Myles_Lewis-Skelly_arsenal_2025_(cropped).jpg?width=400"
+              alt="Myles Lewis-Skelly"
+              onerror="this.onerror=null;this.src='https://placehold.co/240x240/190508/facc15?text=LEWIS-SKELLY';"
+              class="h-28 w-28 rounded-2xl object-cover object-top border-2 border-[#facc15] shadow-md mb-2 bg-[#190508]"
+            />
+            <span class="rounded-full bg-[#190508] px-2.5 py-1 text-xs font-bold text-[#facc15] border border-[#f5c518]/40">Arsenal Academy • Full-Back</span>
+            <h3 class="mt-3 text-xl font-black text-white text-center">Myles Lewis-Skelly</h3>
+            <p class="mt-2 text-sm text-white/85 text-center">Role &amp; Strength: Powerful ball carrier, fierce duel winner, and composed progresser stepping inside to control tempo.</p>
+          </div>
+          <button
+            type="button"
+            data-speak-note="Myles Lewis-Skelly brings raw power and calm under pressure, driving through midfield lines like a seasoned pro."
+            class="mt-4 w-full rounded-xl bg-[#db0007] px-4 py-2.5 text-xs font-extrabold text-white border border-[#facc15]/70 hover:bg-[#b91c1c] cursor-pointer"
+          >
+            ▶ Arsenal Academy Note
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ANALYSIS (#view-analysis) -->
+    <section id="view-analysis" class="archive-view hidden space-y-6 text-center">
+      <div class="arsenal-section-banner rounded-3xl p-5 sm:p-6 text-center">
+        <div class="flex justify-center mb-2">
+          <button type="button" data-nav-view="view-home" class="rounded-xl bg-[#db0007] px-4 py-2 text-xs font-extrabold text-white border border-[#111318]/20 cursor-pointer">← Home</button>
+        </div>
+        <div class="text-center">
+          <span class="inline-block rounded-full bg-[#db0007] px-3 py-0.5 text-[11px] font-extrabold uppercase tracking-[0.18em] text-white">Tactical Breakdown</span>
+          <h2 class="arsenal-display-font mt-2 text-3xl sm:text-5xl font-bold text-[#111318] text-center"><span class="text-[#db0007]">Arsenal</span> Analysis</h2>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="arsenal-card rounded-2xl p-5 text-center">
+          <h3 class="text-lg font-black text-[#facc15] text-center">Territorial Control</h3>
+          <p class="mt-2 text-sm leading-relaxed text-[#fff8e7]/85 text-center">
+            Pinning opponents inside their own third through coordinated high-press triggers, rapid counter-pressing within five seconds of turnover, and sustained possession around the penalty box.
+          </p>
+        </div>
+        <div class="arsenal-card rounded-2xl p-5 text-center">
+          <h3 class="text-lg font-black text-[#facc15] text-center">Rest-Defence Structure</h3>
+          <p class="mt-2 text-sm leading-relaxed text-[#fff8e7]/85 text-center">
+            Maintaining a compact three-plus-two or back-four recovery block with deep midfield cover so transitions are smothered before runners can build speed.
+          </p>
+        </div>
+        <div class="arsenal-card rounded-2xl p-5 text-center">
+          <h3 class="text-lg font-black text-[#facc15] text-center">Wide Overloads</h3>
+          <p class="mt-2 text-sm leading-relaxed text-[#fff8e7]/85 text-center">
+            Isolating touchline wingers against full-backs while midfielders, overlapping or underlapping full-backs, and forwards attack cutbacks and back-post deliveries.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ARTICLES (#view-articles) -->
+    <section id="view-articles" class="archive-view hidden space-y-6 text-center">
+      <div class="arsenal-section-banner rounded-3xl p-5 sm:p-6 text-center">
+        <div class="flex justify-center mb-2">
+          <button type="button" data-nav-view="view-home" class="rounded-xl bg-[#db0007] px-4 py-2 text-xs font-extrabold text-white border border-[#111318]/20 cursor-pointer">← Home</button>
+        </div>
+        <div class="text-center">
+          <span class="inline-block rounded-full bg-[#db0007] px-3 py-0.5 text-[11px] font-extrabold uppercase tracking-[0.18em] text-white">Matchday Dispatches</span>
+          <h2 class="arsenal-display-font mt-2 text-3xl sm:text-5xl font-bold text-[#111318] text-center"><span class="text-[#db0007]">Arsenal</span> Articles</h2>
+          <p class="mt-1.5 text-xs sm:text-sm font-medium text-[#374151] text-center">Five illustrated features covering Woolwich to Emirates, Chapman &amp; Highbury, Anfield '89, the 2003–04 Invincibles, and FA Cup Wembley nights.</p>
+        </div>
+      </div>
+
+      <div class="space-y-6 text-center">
+        <!-- Article 1: Woolwich, Highbury & Emirates -->
+        <article class="arsenal-card rounded-3xl p-6 sm:p-8 space-y-4 text-center">
+          <p class="text-xs font-extrabold uppercase tracking-widest text-[#facc15] text-center">Dispatch 01 • From Dial Square to Emirates Stadium</p>
+          <h3 class="text-2xl sm:text-3xl font-black text-white text-center">Woolwich Roots, Highbury Marble Halls, and the Emirates Era</h3>
+          <img
+            src="https://commons.wikimedia.org/wiki/Special:FilePath/Arsenal_Stadium_Highbury_east_facade.jpg?width=800"
+            alt="Highbury East Stand facade and Marble Halls entrance"
+            onerror="this.onerror=null;this.src='https://placehold.co/720x340/190508/facc15?text=HIGHBURY+%26+EMIRATES+HERITAGE';"
+            class="mx-auto h-48 sm:h-64 w-full max-w-3xl rounded-2xl object-cover border-2 border-[#facc15] shadow-lg bg-[#190508]"
+          />
+          <p class="mx-auto max-w-4xl text-sm sm:text-base leading-relaxed text-[#fff8e7]/90 text-center">
+            Founded in 1886 by munitions workers in Woolwich as Dial Square before becoming Royal Arsenal, the club crossed the Thames to Highbury in 1913—a move that reshaped English football history. Under Herbert Chapman in the 1930s, tactical innovation, smart shape, and iconic red shirts with white sleeves turned Arsenal into a standard-bearer of the game.
+          </p>
+          <p class="mx-auto max-w-4xl text-sm sm:text-base leading-relaxed text-[#fff8e7]/90 text-center">
+            Moving next door to Emirates Stadium in 2006 opened a modern North London chapter while keeping Highbury's Marble Halls, Clock End spirit, and red-and-white devotion beating strong for every generation of Gooners.
+          </p>
+        </article>
+
+        <!-- Article 2: Chapman, Shaw & Highbury's Golden Decades -->
+        <article class="arsenal-card rounded-3xl p-6 sm:p-8 space-y-4 text-center">
+          <p class="text-xs font-extrabold uppercase tracking-widest text-[#facc15] text-center">Dispatch 02 • The Clock End &amp; Chapman Blueprint</p>
+          <h3 class="text-2xl sm:text-3xl font-black text-white text-center">Inside Highbury: White Sleeves, Clock End Roar &amp; Title Dynasties</h3>
+          <img
+            src="https://commons.wikimedia.org/wiki/Special:FilePath/Arsenal_Stadium_interior_Clock_End.jpg?width=800"
+            alt="Historic Clock End interior at Highbury Stadium"
+            onerror="this.onerror=null;this.src='https://placehold.co/720x340/190508/facc15?text=HIGHBURY+CLOCK+END';"
+            class="mx-auto h-48 sm:h-64 w-full max-w-3xl rounded-2xl object-cover border-2 border-[#facc15] shadow-lg bg-[#190508]"
+          />
+          <p class="mx-auto max-w-4xl text-sm sm:text-base leading-relaxed text-[#fff8e7]/90 text-center">
+            When Herbert Chapman arrived in 1925, he reimagined how football was played and looked—adding bright white sleeves to the red shirt so teammates could pick each other out effortlessly across Highbury's turf.
+          </p>
+          <p class="mx-auto max-w-4xl text-sm sm:text-base leading-relaxed text-[#fff8e7]/90 text-center">
+            From five top-flight titles in the 1930s to Bertie Mee's 1970–71 Double celebrated right in front of the Clock End and North Bank, Highbury became a cathedral of Arsenal pride.
+          </p>
+        </article>
+
+        <!-- Article 3: Anfield '89 & Late-Night Nerve -->
+        <article class="arsenal-card rounded-3xl p-6 sm:p-8 space-y-4 text-center">
+          <p class="text-xs font-extrabold uppercase tracking-widest text-[#facc15] text-center">Dispatch 03 • 26 May 1989</p>
+          <h3 class="text-2xl sm:text-3xl font-black text-white text-center">Two Goals Needed at Anfield: How 1989 Became Folklore</h3>
+          <img
+            src="https://commons.wikimedia.org/wiki/Special:FilePath/London_Emirates_Stadium_arsenal.jpg?width=800"
+            alt="Arsenal matchday stadium view in North London"
+            onerror="this.onerror=null;this.src='https://placehold.co/720x340/190508/facc15?text=ANFIELD+89+%26+NORTH+LONDON';"
+            class="mx-auto h-48 sm:h-64 w-full max-w-3xl rounded-2xl object-cover border-2 border-[#facc15] shadow-lg bg-[#190508]"
+          />
+          <p class="mx-auto max-w-4xl text-sm sm:text-base leading-relaxed text-[#fff8e7]/90 text-center">
+            Few nights in English football match the tension of May 1989, when Arsenal arrived at Anfield needing to beat Liverpool by two clear goals to snatch the First Division crown on the final night of the season.
+          </p>
+          <p class="mx-auto max-w-4xl text-sm sm:text-base leading-relaxed text-[#fff8e7]/90 text-center">
+            Alan Smith's header gave Arsenal belief before Michael Thomas surged forward in stoppage time to slot home the second—a moment etched forever into Gooner memory.
+          </p>
+        </article>
+
+        <!-- Article 4: The 2003-04 Invincibles -->
+        <article class="arsenal-card rounded-3xl p-6 sm:p-8 space-y-4 text-center">
+          <p class="text-xs font-extrabold uppercase tracking-widest text-[#facc15] text-center">Dispatch 04 • 38 Games Without Defeat</p>
+          <h3 class="text-2xl sm:text-3xl font-black text-white text-center">Swagger, Speed &amp; Steel: Inside the 2003–04 Invincibles</h3>
+          <img
+            src="https://commons.wikimedia.org/wiki/Special:FilePath/Thierry_Henry.jpg?width=600"
+            alt="Thierry Henry in action during the Invincibles era"
+            onerror="this.onerror=null;this.src='https://placehold.co/720x340/190508/facc15?text=2003-04+INVINCIBLES';"
+            class="mx-auto h-48 sm:h-64 w-full max-w-3xl rounded-2xl object-cover object-top border-2 border-[#facc15] shadow-lg bg-[#190508]"
+          />
+          <p class="mx-auto max-w-4xl text-sm sm:text-base leading-relaxed text-[#fff8e7]/90 text-center">
+            Across an entire 38-match Premier League season, Arsenal refused to lose—combining Thierry Henry's devastating pace and Dennis Bergkamp's vision with Patrick Vieira's midfield drive and a rock-solid back four.
+          </p>
+          <p class="mx-auto max-w-4xl text-sm sm:text-base leading-relaxed text-[#fff8e7]/90 text-center">
+            Whether cutting teams open at high speed or digging out gritty draws when legs were heavy, the Invincibles set a benchmark that still defines Arsenal's golden standard.
+          </p>
+        </article>
+
+        <!-- Article 5: Emirates Nights & Hale End's Torchbearers -->
+        <article class="arsenal-card rounded-3xl p-6 sm:p-8 space-y-4 text-center">
+          <p class="text-xs font-extrabold uppercase tracking-widest text-[#facc15] text-center">Dispatch 05 • N5 &amp; Academy Heart</p>
+          <h3 class="text-2xl sm:text-3xl font-black text-white text-center">Emirates Floodlights and Homegrown Pride in Red and White</h3>
+          <img
+            src="https://commons.wikimedia.org/wiki/Special:FilePath/Bukayo_Saka.jpg?width=600"
+            alt="Bukayo Saka representing Arsenal in North London"
+            onerror="this.onerror=null;this.src='https://placehold.co/720x340/190508/facc15?text=EMIRATES+%26+HALE+END';"
+            class="mx-auto h-48 sm:h-64 w-full max-w-3xl rounded-2xl object-cover object-top border-2 border-[#facc15] shadow-lg bg-[#190508]"
+          />
+          <p class="mx-auto max-w-4xl text-sm sm:text-base leading-relaxed text-[#fff8e7]/90 text-center">
+            Under the floodlights at Emirates Stadium, Arsenal's modern era has blended European nights, record FA Cup silverware, and a proud pathway from the academy straight into the first team.
+          </p>
+          <p class="mx-auto max-w-4xl text-sm sm:text-base leading-relaxed text-[#fff8e7]/90 text-center">
+            Seeing homegrown talents carry the badge with courage and joy gives every matchday—and every birthday celebration at 59—that unmistakable North London spark.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- AUDIO (#view-audio) -->
+    <section id="view-audio" class="archive-view hidden space-y-6 text-center">
+      <div class="arsenal-section-banner rounded-3xl p-5 sm:p-6 text-center">
+        <div class="flex justify-center mb-2">
+          <button type="button" data-nav-view="view-home" class="rounded-xl bg-[#db0007] px-4 py-2 text-xs font-extrabold text-white border border-[#111318]/20 cursor-pointer">← Home</button>
+        </div>
+        <div class="text-center">
+          <span class="inline-block rounded-full bg-[#db0007] px-3 py-0.5 text-[11px] font-extrabold uppercase tracking-[0.18em] text-white">Archive Listening Room</span>
+          <h2 class="arsenal-display-font mt-2 text-3xl sm:text-5xl font-bold text-[#111318] text-center"><span class="text-[#db0007]">Arsenal</span> Audio</h2>
+          <p class="mt-1.5 text-xs sm:text-sm font-medium text-[#374151] text-center">Spoken matchday features covering Title Runs, Highbury, and the Invincibles.</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap justify-center gap-2.5">
+        <button type="button" data-audio-topic="Title Charge" class="audio-tab-btn rounded-2xl bg-[#190508] px-5 py-3 text-xs sm:text-sm font-black text-white border border-[#f5c518]/50 shadow-md hover:-translate-y-0.5 transition cursor-pointer">
+          Title Charge
+        </button>
+        <button type="button" data-audio-topic="Highbury Era" class="audio-tab-btn rounded-2xl bg-[#190508] px-5 py-3 text-xs sm:text-sm font-black text-white border border-[#f5c518]/50 shadow-md hover:-translate-y-0.5 transition cursor-pointer">
+          Highbury Era
+        </button>
+        <button type="button" data-audio-topic="Invincibles" class="audio-tab-btn rounded-2xl bg-[#190508] px-5 py-3 text-xs sm:text-sm font-black text-white border border-[#f5c518]/50 shadow-md hover:-translate-y-0.5 transition cursor-pointer">
+          Invincibles
+        </button>
+      </div>
+
+      <div class="arsenal-card rounded-3xl p-6 sm:p-7 space-y-5 text-center border-2 border-[#facc15]/60">
+        <div class="flex flex-col items-center justify-center gap-3 text-center">
+          <div class="text-center">
+            <span id="episodeTopicBadge" class="inline-block rounded-full bg-[#190508] px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider text-[#facc15] border border-[#facc15]">Title Charge</span>
+            <h3 id="episodeTitle" class="mt-2.5 text-2xl sm:text-3xl font-black text-white text-center"></h3>
+            <p id="episodeRuntimeMeta" class="mt-1 text-xs font-bold uppercase tracking-widest text-[#facc15]/90"></p>
+          </div>
+
+          <div id="audioNowPlayingBar" class="w-full max-w-2xl rounded-2xl bg-[#120407] px-4 py-3 border border-[#facc15]/50 text-xs sm:text-sm font-bold text-[#fff8e7] shadow-inner">
+            Select a chapter below or press Play Full Audio to hear the narration.
+          </div>
+
+          <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
+            <button type="button" onclick="playFilteredEpisode()" class="rounded-2xl bg-gradient-to-r from-[#facc15] to-[#f59e0b] px-6 py-3 text-xs sm:text-sm font-black text-[#140407] border-2 border-white shadow-[0_8px_22px_rgba(250,204,21,0.35)] hover:brightness-110 active:scale-[0.98] transition cursor-pointer">
+              ▶ Play Full Audio
+            </button>
+            <button type="button" onclick="stopSpeech()" class="rounded-2xl bg-[#27090d] px-5 py-3 text-xs sm:text-sm font-extrabold text-white border border-white/30 hover:border-[#facc15] active:scale-[0.98] transition cursor-pointer">
+              ⏹ Stop Audio
+            </button>
+          </div>
+        </div>
+
+        <div id="episodeDialogueList" class="space-y-3 pt-2 text-center"></div>
+      </div>
+    </section>
+
+    <!-- ACTION (#view-action) -->
+    <section id="view-action" class="archive-view hidden space-y-6 text-center">
+      <div class="arsenal-section-banner rounded-3xl p-5 sm:p-6 text-center">
+        <div class="flex justify-center mb-2">
+          <button type="button" data-nav-view="view-home" class="rounded-xl bg-[#db0007] px-4 py-2 text-xs font-extrabold text-white border border-[#111318]/20 cursor-pointer">← Home</button>
+        </div>
+        <div class="text-center">
+          <span class="inline-block rounded-full bg-[#db0007] px-3 py-0.5 text-[11px] font-extrabold uppercase tracking-[0.18em] text-white">Fixtures, Table &amp; Flashes</span>
+          <h2 class="arsenal-display-font mt-2 text-3xl sm:text-5xl font-bold text-[#111318] text-center"><span class="text-[#db0007]">Arsenal</span> Action</h2>
+        </div>
+      </div>
+
+      <div class="arsenal-card rounded-2xl p-5 space-y-3 text-center">
+        <div class="flex flex-col items-center justify-center gap-2 text-center">
+          <h3 class="text-lg font-black text-[#facc15] text-center">Arsenal Alerts</h3>
+          <div class="flex flex-wrap justify-center gap-1.5">
+            <button type="button" onclick="filterAlerts('ALL')" class="rounded-lg bg-[#db0007] px-3 py-1 text-xs font-bold text-white cursor-pointer">All</button>
+            <button type="button" onclick="filterAlerts('GOAL FLASH')" class="rounded-lg bg-[#190508] px-3 py-1 text-xs font-bold text-[#facc15] border border-[#f5c518]/40 cursor-pointer">Goal Flash</button>
+            <button type="button" onclick="filterAlerts('SQUAD')" class="rounded-lg bg-[#190508] px-3 py-1 text-xs font-bold text-[#facc15] border border-[#f5c518]/40 cursor-pointer">Squad</button>
+            <button type="button" onclick="filterAlerts('TOUCHLINE')" class="rounded-lg bg-[#190508] px-3 py-1 text-xs font-bold text-[#facc15] border border-[#f5c518]/40 cursor-pointer">Touchline</button>
+          </div>
+        </div>
+        <div id="alertsContainer" class="space-y-2 text-center"></div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="arsenal-card rounded-2xl p-5 overflow-x-auto text-center">
+          <h3 class="text-lg font-black text-[#facc15] mb-3 text-center">📅 Upcoming December 2026 Fixtures</h3>
+          <table class="w-full text-center text-xs sm:text-sm">
+            <thead>
+              <tr class="border-b border-[#f5c518]/30 text-[#facc15]">
+                <th class="py-2 px-2 text-center">Date</th>
+                <th class="py-2 px-2 text-center">Fixture</th>
+                <th class="py-2 px-2 text-center">Venue</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-white/10 text-[#fff8e7]">
+              <tr><td class="py-2.5 px-2 text-center">2 Dec 2026</td><td class="py-2.5 px-2 font-bold text-center">Brentford vs Arsenal</td><td class="py-2.5 px-2 text-center">Gtech Community Stadium</td></tr>
+              <tr><td class="py-2.5 px-2 text-center">5 Dec 2026</td><td class="py-2.5 px-2 font-bold text-center">Tottenham Hotspur vs Arsenal</td><td class="py-2.5 px-2 text-center">Tottenham Hotspur Stadium</td></tr>
+              <tr><td class="py-2.5 px-2 text-center">12 Dec 2026</td><td class="py-2.5 px-2 font-bold text-center">Arsenal vs AFC Bournemouth</td><td class="py-2.5 px-2 text-center">Emirates Stadium</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="arsenal-card rounded-2xl p-5 overflow-x-auto text-center">
+          <h3 class="text-lg font-black text-[#facc15] mb-3 text-center">📊 Premier League Table Snapshot</h3>
+          <table class="w-full text-center text-xs sm:text-sm">
+            <thead>
+              <tr class="border-b border-[#f5c518]/30 text-[#facc15]">
+                <th class="py-2 px-2 text-center">#</th>
+                <th class="py-2 px-2 text-center">Club</th>
+                <th class="py-2 px-2 text-center">P</th>
+                <th class="py-2 px-2 text-center">GD</th>
+                <th class="py-2 px-2 text-center">Pts</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-white/10 text-[#fff8e7]">
+              <tr class="bg-[#db0007]/25 font-extrabold"><td class="py-2 px-2 text-[#facc15] text-center">1</td><td class="py-2 px-2 text-center">Arsenal</td><td class="py-2 px-2 text-center">12</td><td class="py-2 px-2 text-center">+10</td><td class="py-2 px-2 text-[#facc15] text-center">29</td></tr>
+              <tr><td class="py-2 px-2 text-center">2</td><td class="py-2 px-2 text-center">Manchester City</td><td class="py-2 px-2 text-center">12</td><td class="py-2 px-2 text-center">+8</td><td class="py-2 px-2 text-center">23</td></tr>
+              <tr><td class="py-2 px-2 text-center">3</td><td class="py-2 px-2 text-center">Brighton &amp; Hove Albion</td><td class="py-2 px-2 text-center">12</td><td class="py-2 px-2 text-center">+16</td><td class="py-2 px-2 text-center">22</td></tr>
+              <tr><td class="py-2 px-2 text-center">4</td><td class="py-2 px-2 text-center">Liverpool</td><td class="py-2 px-2 text-center">12</td><td class="py-2 px-2 text-center">+8</td><td class="py-2 px-2 text-center">22</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ARSENAL ARENA EMBEDDED VIDEOS (#view-arena) -->
+    <section id="view-arena" class="archive-view hidden space-y-6 text-center">
+      <div class="arsenal-section-banner rounded-3xl p-5 sm:p-6 text-center">
+        <div class="flex justify-center mb-2">
+          <button type="button" data-nav-view="view-home" class="rounded-xl bg-[#db0007] px-4 py-2 text-xs font-extrabold text-white border border-[#111318]/20 cursor-pointer">← Home</button>
+        </div>
+        <div class="text-center">
+          <span class="inline-block rounded-full bg-[#db0007] px-3 py-0.5 text-[11px] font-extrabold uppercase tracking-[0.18em] text-white">Matchday Footage Reel</span>
+          <h2 class="arsenal-display-font mt-2 text-3xl sm:text-5xl font-bold text-[#111318] text-center"><span class="text-[#db0007]">Arsenal</span> Arena</h2>
+          <p class="mt-1.5 text-xs sm:text-sm font-medium text-[#374151] text-center">Twelve Arsenal highlight reels: Bergkamp &amp; Henry classics, North London Derby winners, Invincibles, FA Cup Finals, free kicks, and penalty shootouts.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div class="arsenal-card rounded-3xl p-5 space-y-3 text-center">
+          <span class="inline-block rounded-full bg-[#190508] px-3 py-1 text-xs font-extrabold text-[#facc15] border border-[#f5c518]/45">Legend Goals • Bergkamp</span>
+          <h3 class="text-lg font-black text-white text-center">Dennis Bergkamp's Top 5 Premier League Goals</h3>
+          <div class="yt-embed-shell mx-auto w-full overflow-hidden rounded-2xl border-2 border-[#facc15]/60 bg-black aspect-video relative" data-yt-id="zw8RaB_ioRs" data-yt-title="Dennis Bergkamp's Top 5 Premier League goals"></div>
+          <p class="text-xs text-white/90 text-center">Newcastle spin, Leicester hat-trick, and pure Dutch artistry.</p>
+        </div>
+
+        <div class="arsenal-card rounded-3xl p-5 space-y-3 text-center">
+          <span class="inline-block rounded-full bg-[#190508] px-3 py-1 text-xs font-extrabold text-[#facc15] border border-[#f5c518]/45">Iconic Strikes • Henry &amp; Co</span>
+          <h3 class="text-lg font-black text-white text-center">Amazing Arsenal Goals: Henry, Bergkamp &amp; Aubameyang</h3>
+          <div class="yt-embed-shell mx-auto w-full overflow-hidden rounded-2xl border-2 border-[#facc15]/60 bg-black aspect-video relative" data-yt-id="WlAOYuzoQjw" data-yt-title="Amazing Arsenal Goals"></div>
+          <p class="text-xs text-white/90 text-center">Classic Premier League finishes in red and white.</p>
+        </div>
+
+        <div class="arsenal-card rounded-3xl p-5 space-y-3 text-center">
+          <span class="inline-block rounded-full bg-[#190508] px-3 py-1 text-xs font-extrabold text-[#facc15] border border-[#f5c518]/45">North London Is Red</span>
+          <h3 class="text-lg font-black text-white text-center">Arsenal's Top 10 North London Derby Goals</h3>
+          <div class="yt-embed-shell mx-auto w-full overflow-hidden rounded-2xl border-2 border-[#facc15]/60 bg-black aspect-video relative" data-yt-id="CeLF0nEIbds" data-yt-title="Arsenal's top 10 north London derby goals"></div>
+          <p class="text-xs text-white/90 text-center">Derby solo runs, rockets, and Highbury/Emirates classics.</p>
+        </div>
+
+        <div class="arsenal-card rounded-3xl p-5 space-y-3 text-center">
+          <span class="inline-block rounded-full bg-[#190508] px-3 py-1 text-xs font-extrabold text-[#facc15] border border-[#f5c518]/45">2003–04 Invincibles</span>
+          <h3 class="text-lg font-black text-white text-center">10 Amazing Goals From The Invincibles Season</h3>
+          <div class="yt-embed-shell mx-auto w-full overflow-hidden rounded-2xl border-2 border-[#facc15]/60 bg-black aspect-video relative" data-yt-id="oRlWm-xshNM" data-yt-title="10 AMAZING Arsenal goals from Invincibles season"></div>
+          <p class="text-xs text-white/90 text-center">38 league games unbeaten—Henry, Pires, Vieira, and Bergkamp in full flow.</p>
+        </div>
+
+        <div class="arsenal-card rounded-3xl p-5 space-y-3 text-center">
+          <span class="inline-block rounded-full bg-[#190508] px-3 py-1 text-xs font-extrabold text-[#facc15] border border-[#f5c518]/45">Best Free Kicks</span>
+          <h3 class="text-lg font-black text-white text-center">Arsenal Top 30 Free-Kick Goals</h3>
+          <div class="yt-embed-shell mx-auto w-full overflow-hidden rounded-2xl border-2 border-[#facc15]/60 bg-black aspect-video relative" data-yt-id="ntFGRoypOW8" data-yt-title="Arsenal - Top 30 Free Kicks"></div>
+          <p class="text-xs text-white/90 text-center">Thirty dead-ball thunderbolts and curled set-pieces into the top corner.</p>
+        </div>
+
+        <div class="arsenal-card rounded-3xl p-5 space-y-3 text-center">
+          <span class="inline-block rounded-full bg-[#190508] px-3 py-1 text-xs font-extrabold text-[#facc15] border border-[#f5c518]/45">2014 FA Cup Final</span>
+          <h3 class="text-lg font-black text-white text-center">Arsenal 3–2 Hull City Wembley Comeback</h3>
+          <div class="yt-embed-shell mx-auto w-full overflow-hidden rounded-2xl border-2 border-[#facc15]/60 bg-black aspect-video relative" data-yt-id="QuxjYS53_So" data-yt-title="Arsenal 3-2 Hull City FA Cup Final"></div>
+          <p class="text-xs text-white/90 text-center">Cazorla's free kick, Koscielny's equaliser, and Ramsey's extra-time winner.</p>
+        </div>
+
+        <div class="arsenal-card rounded-3xl p-5 space-y-3 text-center">
+          <span class="inline-block rounded-full bg-[#190508] px-3 py-1 text-xs font-extrabold text-[#facc15] border border-[#f5c518]/45">2020 FA Cup Final</span>
+          <h3 class="text-lg font-black text-white text-center">Arsenal 2–1 Chelsea • 14th FA Cup Triumph</h3>
+          <div class="yt-embed-shell mx-auto w-full overflow-hidden rounded-2xl border-2 border-[#facc15]/60 bg-black aspect-video relative" data-yt-id="wUjUDkx0pVs" data-yt-title="Arsenal 2-1 Chelsea FA Cup Final"></div>
+          <p class="text-xs text-white/90 text-center">Aubameyang's penalty and dinked Wembley winner to seal record #14.</p>
+        </div>
+
+        <div class="arsenal-card rounded-3xl p-5 space-y-3 text-center">
+          <span class="inline-block rounded-full bg-[#190508] px-3 py-1 text-xs font-extrabold text-[#facc15] border border-[#f5c518]/45">Champions League</span>
+          <h3 class="text-lg font-black text-white text-center">Best Arsenal Champions League Goals Of All Time</h3>
+          <div class="yt-embed-shell mx-auto w-full overflow-hidden rounded-2xl border-2 border-[#facc15]/60 bg-black aspect-video relative" data-yt-id="1EUNH6QYRTs" data-yt-title="Best Arsenal Champions League Goals"></div>
+          <p class="text-xs text-white/90 text-center">European floodlight classics and big-stage strikes.</p>
+        </div>
+
+        <div class="arsenal-card rounded-3xl p-5 space-y-3 text-center">
+          <span class="inline-block rounded-full bg-[#190508] px-3 py-1 text-xs font-extrabold text-[#facc15] border border-[#f5c518]/45">Penalty Shootout</span>
+          <h3 class="text-lg font-black text-white text-center">Arsenal vs Porto Champions League Penalty Shootout</h3>
+          <div class="yt-embed-shell mx-auto w-full overflow-hidden rounded-2xl border-2 border-[#facc15]/60 bg-black aspect-video relative" data-yt-id="-H_80e02qFA" data-yt-title="Arsenal penalty shootout"></div>
+          <p class="text-xs text-white/90 text-center">Shootout drama under the Emirates lights.</p>
+        </div>
+
+        <div class="arsenal-card rounded-3xl p-5 space-y-3 text-center">
+          <span class="inline-block rounded-full bg-[#190508] px-3 py-1 text-xs font-extrabold text-[#facc15] border border-[#f5c518]/45">Squad Goalscorers</span>
+          <h3 class="text-lg font-black text-white text-center">Best Goal From Every Arsenal Goalscorer</h3>
+          <div class="yt-embed-shell mx-auto w-full overflow-hidden rounded-2xl border-2 border-[#facc15]/60 bg-black aspect-video relative" data-yt-id="JydTzZCHqHg" data-yt-title="Best Goal From Every Arsenal Goalscorer"></div>
+          <p class="text-xs text-white/90 text-center">Finest strikes across the squad.</p>
+        </div>
+
+        <div class="arsenal-card rounded-3xl p-5 space-y-3 text-center">
+          <span class="inline-block rounded-full bg-[#190508] px-3 py-1 text-xs font-extrabold text-[#facc15] border border-[#f5c518]/45">Anfield 1989</span>
+          <h3 class="text-lg font-black text-white text-center">Michael Thomas Wins The Title At Anfield '89</h3>
+          <div class="yt-embed-shell mx-auto w-full overflow-hidden rounded-2xl border-2 border-[#facc15]/60 bg-black aspect-video relative" data-yt-id="aAZK5PpOZOQ" data-yt-title="Michael Thomas Anfield 1989"></div>
+          <p class="text-xs text-white/90 text-center">Stoppage-time drama to clinch the 1988–89 league title.</p>
+        </div>
+
+        <div class="arsenal-card rounded-3xl p-5 space-y-3 text-center">
+          <span class="inline-block rounded-full bg-[#190508] px-3 py-1 text-xs font-extrabold text-[#facc15] border border-[#f5c518]/45">Clean Sheet Heroics</span>
+          <h3 class="text-lg font-black text-white text-center">50 Clean Sheets! Best David Raya Moments</h3>
+          <div class="yt-embed-shell mx-auto w-full overflow-hidden rounded-2xl border-2 border-[#facc15]/60 bg-black aspect-video relative" data-yt-id="pM1jgQr_YZA" data-yt-title="Best David Raya Moments"></div>
+          <p class="text-xs text-white/90 text-center">Double saves, penalty stops, and match-winning reflexes.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ARCHIVE TIMELINE (#view-archive) -->
+    <section id="view-archive" class="archive-view hidden space-y-6 text-center">
+      <div class="arsenal-section-banner rounded-3xl p-5 sm:p-6 text-center">
+        <div class="flex justify-center mb-2">
+          <button type="button" data-nav-view="view-home" class="rounded-xl bg-[#db0007] px-4 py-2 text-xs font-extrabold text-white border border-[#111318]/20 cursor-pointer">← Home</button>
+        </div>
+        <div class="text-center">
+          <span class="inline-block rounded-full bg-[#db0007] px-3 py-0.5 text-[11px] font-extrabold uppercase tracking-[0.18em] text-white">1886–2026 Chronicles</span>
+          <h2 class="arsenal-display-font mt-2 text-3xl sm:text-5xl font-bold text-[#111318] text-center"><span class="text-[#db0007]">Arsenal</span> Archive</h2>
+          <p class="mt-1.5 text-xs sm:text-sm font-medium text-[#374151] text-center">Key Arsenal eras, milestones, and matchday highlights from Woolwich to North London.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 text-center">
+        <div class="arsenal-card rounded-3xl p-5 space-y-3 text-center">
+          <span class="inline-block rounded-full bg-[#190508] px-3 py-1 text-xs font-extrabold text-[#facc15] border border-[#f5c518]/45">1886–1913 • Foundations &amp; Highbury</span>
+          <img
+            src="https://placehold.co/320x160/190508/facc15?text=DIAL+SQUARE+1886+%26+HIGHBURY+1913"
+            alt="Dial Square 1886 and Highbury 1913"
+            onerror="this.onerror=null;this.src='https://placehold.co/320x160/db0007/ffffff?text=1886-1913';"
+            class="mx-auto h-36 w-full max-w-sm rounded-2xl object-cover border-2 border-[#facc15]"
+          />
+          <h3 class="text-lg sm:text-xl font-black text-white text-center">Dial Square, Royal Arsenal &amp; Move North</h3>
+          <p class="text-xs sm:text-sm leading-relaxed text-[#fff8e7]/90 text-center">
+            Founded in late 1886 at Plumstead in Woolwich, the club became Royal Arsenal, entered the Football League in 1893, and relocated across London to Highbury in 1913.
+          </p>
+        </div>
+
+        <div class="arsenal-card rounded-3xl p-5 space-y-3 text-center">
+          <span class="inline-block rounded-full bg-[#190508] px-3 py-1 text-xs font-extrabold text-[#facc15] border border-[#f5c518]/45">1930s • Chapman &amp; Shaw Era</span>
+          <img
+            src="https://placehold.co/320x160/190508/facc15?text=CHAPMAN+DYNASTY+1930s"
+            alt="Herbert Chapman 1930s dynasty"
+            onerror="this.onerror=null;this.src='https://placehold.co/320x160/db0007/ffffff?text=1930s';"
+            class="mx-auto h-36 w-full max-w-sm rounded-2xl object-cover border-2 border-[#facc15]"
+          />
+          <h3 class="text-lg sm:text-xl font-black text-white text-center">Five League Titles &amp; White Sleeves</h3>
+          <p class="text-xs sm:text-sm leading-relaxed text-[#fff8e7]/90 text-center">
+            Herbert Chapman—followed by Joe Shaw and George Allison—delivered top-flight crowns in 1930–31, 1932–33, 1933–34, 1934–35, and 1937–38, alongside the 1930 and 1936 FA Cups.
+          </p>
+        </div>
+
+        <div class="arsenal-card rounded-3xl p-5 space-y-3 text-center">
+          <span class="inline-block rounded-full bg-[#190508] px-3 py-1 text-xs font-extrabold text-[#facc15] border border-[#f5c518]/45">1947–1953 • Post-War Champions</span>
+          <img
+            src="https://placehold.co/320x160/190508/facc15?text=1948+%26+1953+LEAGUE+TITLES"
+            alt="1948 and 1953 league titles"
+            onerror="this.onerror=null;this.src='https://placehold.co/320x160/db0007/ffffff?text=1948-1953';"
+            class="mx-auto h-36 w-full max-w-sm rounded-2xl object-cover border-2 border-[#facc15]"
+          />
+          <h3 class="text-lg sm:text-xl font-black text-white text-center">Tom Whittaker's First-Division Crowns</h3>
+          <p class="text-xs sm:text-sm leading-relaxed text-[#fff8e7]/90 text-center">
+            Rebuilding after wartime losses, Arsenal captured the 1947–48 First Division title, the 1950 FA Cup, and a dramatic final-day league championship in 1952–53.
+          </p>
+        </div>
+
+        <div class="arsenal-card rounded-3xl p-5 space-y-3 text-center">
+          <span class="inline-block rounded-full bg-[#190508] px-3 py-1 text-xs font-extrabold text-[#facc15] border border-[#f5c518]/45">1967–1971 • 1967–68 &amp; The '71 Double</span>
+          <img
+            src="https://placehold.co/320x160/190508/facc15?text=1967-68+RUN+%26+1971+DOUBLE"
+            alt="1967-68 season and 1971 Double"
+            onerror="this.onerror=null;this.src='https://placehold.co/320x160/db0007/ffffff?text=1967-1971';"
+            class="mx-auto h-36 w-full max-w-sm rounded-2xl object-cover border-2 border-[#facc15]"
+          />
+          <h3 class="text-lg sm:text-xl font-black text-white text-center">Bertie Mee, 1967–68 &amp; The '71 Double</h3>
+          <p class="text-xs sm:text-sm leading-relaxed text-[#fff8e7]/90 text-center">
+            In the 1967–68 season (Dad's birth year on 1 Dec 1967), Arsenal reached the League Cup final under Bertie Mee, before lifting the 1970 Fairs Cup and the historic 1970–71 League and FA Cup Double.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ALPHABET (#view-alphabet) -->
+    <section id="view-alphabet" class="archive-view hidden space-y-6 text-center">
+      <div class="arsenal-section-banner rounded-3xl p-5 sm:p-6 text-center">
+        <div class="flex justify-center mb-2">
+          <button type="button" data-nav-view="view-home" class="rounded-xl bg-[#db0007] px-4 py-2 text-xs font-extrabold text-white border border-[#111318]/20 cursor-pointer">← Home</button>
+        </div>
+        <div class="text-center">
+          <span class="inline-block rounded-full bg-[#db0007] px-3 py-0.5 text-[11px] font-extrabold uppercase tracking-[0.18em] text-white">A–Z Gooner Lexicon</span>
+          <h2 class="arsenal-display-font mt-2 text-3xl sm:text-5xl font-bold text-[#111318] text-center"><span class="text-[#db0007]">Arsenal</span> A-Z</h2>
+        </div>
+      </div>
+
+      <div id="alphabetButtons" class="flex flex-wrap justify-center gap-1.5"></div>
+      <div class="arsenal-card rounded-3xl p-6 space-y-4 text-center">
+        <div class="flex flex-col items-center justify-center gap-3 text-center">
+          <div class="flex flex-col items-center text-center">
+            <span id="alphaLetterBadge" class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#190508] text-lg font-black text-[#facc15] border border-[#f5c518]">A</span>
+            <img
+              id="alphaVisualImg"
+              src="https://commons.wikimedia.org/wiki/Special:FilePath/Arsenal_Stadium_Highbury_east_facade.jpg?width=480"
+              alt="Arsenal A-Z visual representation"
+              onerror="this.onerror=null;this.src='https://placehold.co/320x220/190508/facc15?text=ARSENAL';"
+              class="mt-3 h-40 w-56 sm:h-44 sm:w-64 rounded-2xl object-cover object-top border-2 border-[#facc15] shadow-md bg-[#190508]"
+            />
+            <h3 id="alphaTermTitle" class="mt-2 text-2xl font-black text-white text-center"></h3>
+          </div>
+          <div class="flex flex-wrap items-center justify-center gap-2">
+            <button type="button" id="listenLetterStoryBtn" onclick="listenToLetterStory()" class="rounded-xl bg-[#db0007] px-4 py-2 text-xs font-extrabold text-white border border-[#facc15] hover:bg-[#b91c1c] cursor-pointer">
+              ▶ Arsenal A-Z Audio
+            </button>
+            <button type="button" onclick="toggleQuickCheckAnswer()" class="rounded-xl bg-[#190508] px-4 py-2 text-xs font-extrabold text-[#facc15] border border-[#facc15] cursor-pointer">
+              ✓ Arsenal Answer
+            </button>
+          </div>
+        </div>
+        <p id="alphaStoryText" class="mx-auto max-w-3xl text-sm sm:text-base leading-relaxed text-white/90 text-center"></p>
+        <div id="alphaAudioStatus" class="mx-auto max-w-3xl hidden rounded-2xl bg-[#190508] px-4 py-3 border border-[#facc15] text-xs sm:text-sm font-bold text-white text-center"></div>
+        <div id="alphaQuickCheckBox" class="mx-auto max-w-3xl hidden rounded-2xl bg-[#190508] p-4 border border-[#facc15]/60 text-xs sm:text-sm text-white text-center"></div>
+      </div>
+    </section>
+
+    <!-- ARSENAL ARCADE (#view-arcade) -->
+    <section id="view-arcade" class="archive-view hidden space-y-6 text-center">
+      <div class="arsenal-section-banner rounded-3xl p-5 sm:p-6 text-center">
+        <div class="flex justify-center mb-2">
+          <button type="button" data-nav-view="view-home" class="rounded-xl bg-[#db0007] px-4 py-2 text-xs font-extrabold text-white border border-[#111318]/20 cursor-pointer">← Home</button>
+        </div>
+        <div class="text-center">
+          <span class="inline-block rounded-full bg-[#db0007] px-3 py-0.5 text-[11px] font-extrabold uppercase tracking-[0.18em] text-white">Matchday Challenges</span>
+          <h2 class="arsenal-display-font mt-2 text-3xl sm:text-5xl font-bold text-[#111318] text-center"><span class="text-[#db0007]">Arsenal</span> Arcade</h2>
+          <p class="mt-1.5 text-xs sm:text-sm font-medium text-[#374151] text-center">Six interactive Arsenal games—Trivia, Guess the Gooner, Name That Lineup, Shootout, Free-Kick, and Memory.</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap justify-center gap-2">
+        <button type="button" data-arcade-game="view-trivia" class="arcade-tab-btn rounded-xl bg-[#db0007] px-3.5 py-2 text-xs font-extrabold text-white border-2 border-[#facc15] cursor-pointer">Trivia</button>
+        <button type="button" data-arcade-game="view-gooner" class="arcade-tab-btn rounded-xl bg-[#190508] px-3.5 py-2 text-xs font-extrabold text-white border border-[#f5c518]/40 cursor-pointer">Guess the Gooner</button>
+        <button type="button" data-arcade-game="view-lineup" class="arcade-tab-btn rounded-xl bg-[#190508] px-3.5 py-2 text-xs font-extrabold text-white border border-[#f5c518]/40 cursor-pointer">Name That Lineup</button>
+        <button type="button" data-arcade-game="view-shootout" class="arcade-tab-btn rounded-xl bg-[#190508] px-3.5 py-2 text-xs font-extrabold text-white border border-[#f5c518]/40 cursor-pointer">5-Second Shootout</button>
+        <button type="button" data-arcade-game="view-freekick" class="arcade-tab-btn rounded-xl bg-[#190508] px-3.5 py-2 text-xs font-extrabold text-white border border-[#f5c518]/40 cursor-pointer">Free-Kick Challenge</button>
+        <button type="button" data-arcade-game="view-memory" class="arcade-tab-btn rounded-xl bg-[#190508] px-3.5 py-2 text-xs font-extrabold text-white border border-[#f5c518]/40 cursor-pointer">Matchday Memory</button>
+      </div>
+
+      <!-- 1. Trivia -->
+      <div id="view-trivia" class="arcade-game-panel arsenal-card rounded-3xl p-6 space-y-4 text-center">
+        <div class="flex flex-col items-center justify-center gap-1.5 text-center">
+          <h3 class="text-xl font-black text-[#facc15] text-center">Arsenal Trivia</h3>
+          <p class="text-xs text-white/80">How to play: Pick the right Arsenal answer for +10 points.</p>
+          <span class="rounded-full bg-[#190508] px-3 py-1 text-xs font-extrabold text-[#facc15] border border-[#f5c518]/50">Score: <span id="triviaScore">0</span></span>
+        </div>
+        <img
+          src="https://commons.wikimedia.org/wiki/Special:FilePath/Arsenal_Stadium_Highbury_east_facade.jpg?width=480"
+          alt="Arsenal trivia visual"
+          onerror="this.onerror=null;this.src='https://placehold.co/320x160/190508/facc15?text=ARSENAL+TRIVIA';"
+          class="mx-auto h-32 w-56 rounded-2xl object-cover border-2 border-[#facc15] shadow-md bg-[#190508]"
+        />
+        <p id="triviaQuestion" class="text-base font-bold text-white text-center"></p>
+        <div id="triviaOptions" class="mx-auto max-w-2xl grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+        <div class="flex flex-col items-center justify-center gap-2 pt-1 text-center">
+          <p id="triviaFeedback" class="text-xs sm:text-sm font-bold text-[#facc15] text-center"></p>
+          <button type="button" onclick="nextTriviaQuestion()" class="rounded-xl bg-[#db0007] px-4 py-2 text-xs font-extrabold text-white border border-[#facc15] cursor-pointer">Next Question →</button>
+        </div>
+      </div>
+
+      <!-- 2. Guess the Gooner -->
+      <div id="view-gooner" class="arcade-game-panel hidden arsenal-card rounded-3xl p-6 space-y-4 text-center">
+        <div class="flex flex-col items-center justify-center gap-1.5 text-center">
+          <h3 class="text-xl font-black text-[#facc15] text-center">Guess the Gooner</h3>
+          <p class="text-xs text-white/80">How to play: Read the clue, unlock more if needed, then pick the player.</p>
+          <div class="flex flex-wrap items-center justify-center gap-2 text-xs font-extrabold">
+            <span class="rounded-full bg-[#190508] px-3 py-1 text-[#facc15] border border-[#f5c518]/40">Available: <span id="goonerAvailablePts">40</span> pts</span>
+            <span class="rounded-full bg-[#190508] px-3 py-1 text-white border border-[#f5c518]/40">Total: <span id="goonerTotalScore">0</span></span>
+          </div>
+        </div>
+        <img
+          src="https://commons.wikimedia.org/wiki/Special:FilePath/Thierry_Henry.jpg?width=400"
+          alt="Mystery Gooner visual"
+          onerror="this.onerror=null;this.src='https://placehold.co/240x180/190508/facc15?text=MYSTERY+GOONER';"
+          class="mx-auto h-32 w-32 rounded-2xl object-cover object-top border-2 border-[#facc15] shadow-md bg-[#190508]"
+        />
+        <ul id="goonerCluesList" class="space-y-1.5 text-sm font-semibold text-white/95 list-none p-0 text-center"></ul>
+        <div id="goonerAssistBox" class="mx-auto max-w-2xl hidden grid-cols-2 sm:grid-cols-4 gap-2"></div>
+        <p id="goonerFeedback" class="text-xs sm:text-sm font-bold text-[#facc15] text-center"></p>
+        <div class="flex flex-wrap justify-center gap-2">
+          <button type="button" onclick="unlockNextGoonerClue()" class="rounded-xl bg-[#190508] px-3.5 py-2 text-xs font-extrabold text-[#facc15] border border-[#f5c518]/50 cursor-pointer">+ More Clue</button>
+          <button type="button" onclick="showGoonerAssist()" class="rounded-xl bg-[#190508] px-3.5 py-2 text-xs font-extrabold text-white border border-white/25 cursor-pointer">Show Choices</button>
+          <button type="button" onclick="nextMysteryGooner()" class="rounded-xl bg-[#db0007] px-4 py-2 text-xs font-extrabold text-white border border-[#facc15] cursor-pointer">Next Player →</button>
+        </div>
+      </div>
+
+      <!-- 3. Name That Lineup -->
+      <div id="view-lineup" class="arcade-game-panel hidden arsenal-card rounded-3xl p-6 space-y-4 text-center">
+        <div class="flex flex-col items-center justify-center gap-1.5 text-center">
+          <h3 class="text-xl font-black text-[#facc15] text-center">Name That Lineup</h3>
+          <p class="text-xs text-white/80">How to play: Choose an era, pick a squad slot, and place your player.</p>
+          <span class="rounded-full bg-[#190508] px-3 py-1 text-xs font-extrabold text-[#facc15] border border-[#f5c518]/50">Placed: <span id="lineupCount">0</span>/11</span>
+        </div>
+        <div class="flex flex-wrap justify-center gap-2">
+          <button type="button" data-era="Anfield '89" class="era-btn rounded-xl bg-[#db0007] px-3 py-1.5 text-xs font-extrabold text-white border border-[#facc15] cursor-pointer">Anfield '89</button>
+          <button type="button" data-era="1998 Double XI" class="era-btn rounded-xl bg-[#190508] px-3 py-1.5 text-xs font-bold text-white border border-[#f5c518]/40 cursor-pointer">1998 Double XI</button>
+          <button type="button" data-era="2003–04 Invincibles" class="era-btn rounded-xl bg-[#190508] px-3 py-1.5 text-xs font-bold text-white border border-[#f5c518]/40 cursor-pointer">2003–04 Invincibles</button>
+          <button type="button" data-era="Emirates Era XI" class="era-btn rounded-xl bg-[#190508] px-3 py-1.5 text-xs font-bold text-white border border-[#f5c518]/40 cursor-pointer">Emirates Era XI</button>
+        </div>
+        <div class="flex flex-wrap items-center justify-center gap-2">
+          <span class="text-xs font-bold text-[#facc15]">Slot #<span id="activeSlotLabel">1</span>:</span>
+          <select id="lineupPlayerSelect" class="rounded-xl bg-[#120407] px-3 py-2 text-xs sm:text-sm font-bold text-white border border-[#f5c518]/50 text-center"></select>
+          <button type="button" onclick="placeLineupPlayer()" class="rounded-xl bg-[#db0007] px-4 py-2 text-xs font-extrabold text-white border border-[#facc15] cursor-pointer">Place Player</button>
+          <button type="button" onclick="resetLineup()" class="rounded-xl bg-[#190508] px-3.5 py-2 text-xs font-bold text-white border border-white/25 cursor-pointer">Clear</button>
+        </div>
+        <p id="lineupFeedback" class="text-xs font-bold text-[#facc15] text-center"></p>
+        <div id="pitchSlotsGrid" class="pitch-field rounded-2xl p-3 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2 text-center"></div>
+      </div>
+
+      <!-- 4. 5-Second Shootout -->
+      <div id="view-shootout" class="arcade-game-panel hidden arsenal-card rounded-3xl p-6 space-y-4 text-center">
+        <div class="flex flex-col items-center justify-center gap-1.5 text-center">
+          <h3 class="text-xl font-black text-[#facc15] text-center">Highbury 5-Second Shootout</h3>
+          <p class="text-xs text-white/80">How to play: Start the 5-second clock and tap a spot to score before time runs out.</p>
+          <div class="flex flex-wrap items-center justify-center gap-2 text-xs font-extrabold">
+            <span class="rounded-full bg-[#190508] px-3 py-1 text-[#facc15] border border-[#f5c518]/40">Clock: <span id="shootoutClock">5.0</span>s</span>
+            <span class="rounded-full bg-[#190508] px-3 py-1 text-white border border-[#f5c518]/40">Goals: <span id="shootoutGoals">0</span></span>
+            <span class="rounded-full bg-[#190508] px-3 py-1 text-[#facc15] border border-[#f5c518]/40">Golden Shots: <span id="goldenShotsCount">1</span></span>
+          </div>
+        </div>
+        <p id="shootoutStatus" class="text-sm font-bold text-white text-center">Start the clock and pick your spot!</p>
+        <div class="flex flex-wrap justify-center gap-2">
+          <button type="button" onclick="startShootoutClock()" class="rounded-xl bg-[#db0007] px-4 py-2 text-xs font-extrabold text-white border border-[#facc15] cursor-pointer">Start 5s Clock</button>
+          <button type="button" onclick="takeShot('Top Left')" class="rounded-xl bg-[#190508] px-3.5 py-2 text-xs font-extrabold text-white border border-[#f5c518]/45 hover:bg-[#db0007] cursor-pointer">Top Left</button>
+          <button type="button" onclick="takeShot('Top Right')" class="rounded-xl bg-[#190508] px-3.5 py-2 text-xs font-extrabold text-white border border-[#f5c518]/45 hover:bg-[#db0007] cursor-pointer">Top Right</button>
+          <button type="button" onclick="takeShot('Bottom Corner')" class="rounded-xl bg-[#190508] px-3.5 py-2 text-xs font-extrabold text-white border border-[#f5c518]/45 hover:bg-[#db0007] cursor-pointer">Bottom Corner</button>
+        </div>
+        <div class="pt-1 flex flex-wrap items-center justify-center gap-2 text-xs">
+          <span class="font-bold text-[#facc15]">Bonus Golden Shot: Arsenal went unbeaten in 2003–04?</span>
+          <button type="button" onclick="answerBonusTf(true)" class="rounded-lg bg-[#190508] px-3 py-1 font-extrabold text-white border border-[#facc15]/50 hover:bg-[#db0007] cursor-pointer">True</button>
+          <button type="button" onclick="answerBonusTf(false)" class="rounded-lg bg-[#190508] px-3 py-1 font-extrabold text-white border border-white/25 hover:bg-[#db0007] cursor-pointer">False</button>
+        </div>
+      </div>
+
+      <!-- 5. Free-Kick Challenge -->
+      <div id="view-freekick" class="arcade-game-panel hidden arsenal-card rounded-3xl p-6 space-y-4 text-center">
+        <div class="flex flex-col items-center justify-center gap-1.5 text-center">
+          <h3 class="text-xl font-black text-[#facc15] text-center">Emirates Free-Kick Challenge</h3>
+          <p class="text-xs text-white/80">How to play: Curl your free kick into the highlighted target zone.</p>
+          <div class="flex flex-wrap items-center justify-center gap-2 text-xs font-extrabold">
+            <span class="rounded-full bg-[#190508] px-3 py-1 text-[#facc15] border border-[#f5c518]/40">Target: <span id="freekickTargetLabel">Top Bin</span></span>
+            <span class="rounded-full bg-[#190508] px-3 py-1 text-white border border-[#f5c518]/40">Score: <span id="freekickScore">0</span></span>
+            <span class="rounded-full bg-[#190508] px-3 py-1 text-[#facc15] border border-[#f5c518]/40">Attempts: <span id="freekickAttempts">0</span></span>
+          </div>
+        </div>
+        <p id="freekickFeedback" class="text-sm font-bold text-white text-center">Aim for the highlighted target zone!</p>
+        <div class="flex flex-wrap justify-center gap-2">
+          <button type="button" onclick="strikeFreeKick('Upper-90 Left')" class="rounded-xl bg-[#190508] px-4 py-2 text-xs font-extrabold text-white border border-[#f5c518]/45 hover:bg-[#db0007] cursor-pointer">Upper-90 Left</button>
+          <button type="button" onclick="strikeFreeKick('Top Bin')" class="rounded-xl bg-[#190508] px-4 py-2 text-xs font-extrabold text-white border border-[#f5c518]/45 hover:bg-[#db0007] cursor-pointer">Top Bin</button>
+          <button type="button" onclick="strikeFreeKick('Upper-90 Right')" class="rounded-xl bg-[#190508] px-4 py-2 text-xs font-extrabold text-white border border-[#f5c518]/45 hover:bg-[#db0007] cursor-pointer">Upper-90 Right</button>
+          <button type="button" onclick="resetFreeKick()" class="rounded-xl bg-[#db0007] px-3.5 py-2 text-xs font-extrabold text-white border border-[#facc15] cursor-pointer">Reset</button>
+        </div>
+      </div>
+
+      <!-- 6. Matchday Memory -->
+      <div id="view-memory" class="arcade-game-panel hidden arsenal-card rounded-3xl p-6 space-y-4 text-center">
+        <div class="flex flex-col items-center justify-center gap-1.5 text-center">
+          <h3 class="text-xl font-black text-[#facc15] text-center">Matchday Memory</h3>
+          <p class="text-xs text-white/80">How to play: Flip two cards at a time to match all four Arsenal milestones.</p>
+          <div class="flex flex-wrap items-center justify-center gap-2 text-xs font-extrabold">
+            <span class="rounded-full bg-[#190508] px-3 py-1 text-[#facc15] border border-[#f5c518]/40">Matches: <span id="memoryMatches">0</span>/4</span>
+            <span class="rounded-full bg-[#190508] px-3 py-1 text-white border border-[#f5c518]/40">Moves: <span id="memoryMoves">0</span></span>
+            <button type="button" onclick="initMemoryGame()" class="rounded-full bg-[#db0007] px-3 py-1 text-white border border-[#facc15] cursor-pointer">Shuffle</button>
+          </div>
+        </div>
+        <div id="memoryGrid" class="mx-auto max-w-2xl grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
+      </div>
+    </section>
+
+    <!-- ARSENAL AURA & ATTRIBUTES (#view-scout) -->
+    <section id="view-scout" class="archive-view hidden space-y-6 text-center">
+      <div class="arsenal-section-banner rounded-3xl p-5 sm:p-6 text-center">
+        <div class="flex justify-center mb-2">
+          <button type="button" data-nav-view="view-home" class="rounded-xl bg-[#db0007] px-4 py-2 text-xs font-extrabold text-white border border-[#111318]/20 cursor-pointer">← Home</button>
+        </div>
+        <div class="text-center">
+          <span class="inline-block rounded-full bg-[#db0007] px-3 py-0.5 text-[11px] font-extrabold uppercase tracking-[0.18em] text-white">Ped’s Sunday League Scouting Report</span>
+          <h2 class="arsenal-display-font mt-2 text-3xl sm:text-5xl font-bold text-[#111318] text-center"><span class="text-[#db0007]">Arsenal</span> Aura &amp; Attributes</h2>
+          <p class="mx-auto mt-1.5 max-w-2xl text-xs sm:text-sm font-medium text-[#374151] text-center">
+            Log your Sunday League football and score your five Arsenal Attributes—Engine &amp; Work Rate, First Touch &amp; Composure, Set-Piece Delivery, Dark Arts &amp; Grit, and Leadership &amp; Vocal Presence—to see who you play like in red and white.
+          </p>
+        </div>
+      </div>
+
+      <!-- Mode Switcher: Guided Arsenal Aura Chat vs Full Stats & Attributes Sheet -->
+      <div class="flex flex-wrap justify-center gap-2.5">
+        <button type="button" id="scoutModeChatBtn" onclick="switchScoutMode('chat')" class="rounded-2xl bg-gradient-to-r from-[#db0007] to-[#991b1b] px-5 py-3 text-xs sm:text-sm font-black text-white border-2 border-[#facc15] shadow-lg transition cursor-pointer">
+          🎙 Guided Arsenal Aura Chat
+        </button>
+        <button type="button" id="scoutModeFormBtn" onclick="switchScoutMode('form')" class="rounded-2xl bg-[#190508] px-5 py-3 text-xs sm:text-sm font-black text-white border border-[#f5c518]/50 hover:border-[#facc15] transition cursor-pointer">
+          📋 Full Stats &amp; Attributes Sheet
+        </button>
+      </div>
+
+      <!-- MODE 1: GUIDED ARSENAL AURA INTERVIEW -->
+      <div id="scoutChatPanel" class="arsenal-card-dark rounded-3xl p-5 sm:p-7 space-y-5 text-center border-2 border-[#facc15]/50">
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-2 border-b border-white/10 pb-3.5">
+          <div class="flex items-center gap-2.5">
+            <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#db0007] text-sm font-black text-[#facc15] border border-[#facc15]">AA</span>
+            <div class="text-left">
+              <div class="text-sm font-black text-white">Arsenal Aura • Ped #59</div>
+              <div id="scoutStepIndicator" class="text-[11px] font-bold text-[#facc15]">Question 1 of 7 • Your Position</div>
+            </div>
+          </div>
+          <button type="button" onclick="resetScoutInterview()" class="rounded-xl bg-[#190508] px-3.5 py-2 text-xs font-extrabold text-[#facc15] border border-[#facc15]/50 hover:bg-[#db0007] hover:text-white transition cursor-pointer">
+            ↺ Start Again
+          </button>
+        </div>
+
+        <!-- Helpful Plain-English Instructions for Dad -->
+        <div id="scoutInstructionBanner" class="mx-auto max-w-3xl rounded-2xl bg-[#190508] px-4 py-3 border border-[#facc15]/40 text-xs sm:text-sm text-[#fff8e7]">
+          <span class="font-extrabold text-[#facc15]">Easy guide for you, Dad:</span> I’ll ask you 7 quick, normal questions about your Sunday games. Just tap one of the quick buttons below or type what you did in your own words—then I’ll match your style to an Arsenal player and give you a few handy tips for Sunday.
+        </div>
+
+        <!-- Conversation Thread -->
+        <div id="scoutMessagesList" class="mx-auto max-w-3xl max-h-96 overflow-y-auto space-y-3 px-1 py-2 text-left"></div>
+
+        <!-- Quick-Reply Chips -->
+        <div id="scoutQuickChips" class="mx-auto max-w-3xl flex flex-wrap justify-center gap-2"></div>
+
+        <!-- Helper Prompt Above Answer Box -->
+        <p class="mx-auto max-w-3xl pt-1 text-xs sm:text-sm font-extrabold text-[#facc15]">
+          Tap one of the quick buttons above — or type in your own words below:
+        </p>
+
+        <!-- Input Bar -->
+        <form id="scoutChatForm" onsubmit="handleScoutChatSubmit(event)" class="mx-auto max-w-3xl flex flex-col sm:flex-row gap-2.5">
+          <input
+            id="scoutChatInput"
+            type="text"
+            placeholder="Type your answer in plain English..."
+            class="flex-1 rounded-2xl bg-[#190508] px-4 py-3 text-sm font-semibold text-white placeholder-white/45 border border-[#facc15]/50 focus:border-[#facc15] focus:outline-none"
+          />
+          <button
+            type="submit"
+            class="rounded-2xl bg-gradient-to-r from-[#facc15] to-[#f59e0b] px-6 py-3 text-sm font-black text-[#120406] border border-white shadow-md hover:brightness-110 active:scale-[0.99] transition cursor-pointer"
+          >
+            Send Answer →
+          </button>
+        </form>
+      </div>
+
+      <!-- MODE 2: FULL STATS & 5 ARSENAL ATTRIBUTES SHEET -->
+      <div id="scoutFormPanel" class="hidden arsenal-card-dark rounded-3xl p-5 sm:p-7 space-y-5 text-center border-2 border-[#facc15]/50">
+        <div class="space-y-1">
+          <h3 class="text-xl sm:text-2xl font-black text-[#facc15]">Sunday League Stats &amp; Arsenal Attributes Sheet</h3>
+          <p class="mx-auto max-w-2xl text-xs sm:text-sm text-white/85">
+            Fill in your Sunday match details and slide your 5 Arsenal Attributes below, then tap <strong class="text-[#facc15]">Check My Arsenal Aura</strong>.
+          </p>
+        </div>
+
+        <form id="scoutQuickForm" onsubmit="handleQuickFormSubmit(event)" class="mx-auto max-w-4xl space-y-5 text-left">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+            <div class="rounded-2xl bg-[#190508] p-3.5 border border-white/15">
+              <label for="sfPosition" class="block text-xs font-extrabold uppercase tracking-wider text-[#facc15]">1. Your Main Position</label>
+              <select id="sfPosition" class="mt-1.5 w-full rounded-xl bg-[#0d0305] px-3 py-2.5 text-sm font-bold text-white border border-[#facc15]/40">
+                <option value="Striker / Centre-Forward">Striker / Centre-Forward</option>
+                <option value="Winger (Left or Right)">Winger (Left or Right)</option>
+                <option value="Attacking Midfielder" selected>Attacking Midfielder</option>
+                <option value="Central Midfielder">Central Midfielder</option>
+                <option value="Defensive Midfielder">Defensive Midfielder</option>
+                <option value="Full-Back">Full-Back</option>
+                <option value="Centre-Back">Centre-Back</option>
+                <option value="Goalkeeper">Goalkeeper</option>
+              </select>
+              <span class="mt-1 block text-[11px] text-white/60">Where you usually play on a Sunday</span>
+            </div>
+
+            <div class="rounded-2xl bg-[#190508] p-3.5 border border-white/15">
+              <label for="sfMatches" class="block text-xs font-extrabold uppercase tracking-wider text-[#facc15]">2. Matches &amp; Minutes</label>
+              <input id="sfMatches" type="text" value="5 games, about 75 mins each" placeholder="e.g. 5 games, 75 mins each" class="mt-1.5 w-full rounded-xl bg-[#0d0305] px-3 py-2 text-sm font-bold text-white border border-[#facc15]/40" />
+              <span class="mt-1 block text-[11px] text-white/60">How many games &amp; roughly how long on</span>
+            </div>
+
+            <div class="rounded-2xl bg-[#190508] p-3.5 border border-white/15">
+              <label for="sfGoals" class="block text-xs font-extrabold uppercase tracking-wider text-[#facc15]">3. Goals Scored</label>
+              <input id="sfGoals" type="number" min="0" max="99" value="4" placeholder="e.g. 4" class="mt-1.5 w-full rounded-xl bg-[#0d0305] px-3 py-2 text-sm font-bold text-white border border-[#facc15]/40" />
+              <span class="mt-1 block text-[11px] text-white/60">Total goals scored</span>
+            </div>
+
+            <div class="rounded-2xl bg-[#190508] p-3.5 border border-white/15">
+              <label for="sfAssists" class="block text-xs font-extrabold uppercase tracking-wider text-[#facc15]">4. Assists &amp; Key Passes</label>
+              <input id="sfAssists" type="text" value="3 assists, plenty of tidy passes" placeholder="e.g. 3 assists, good final balls" class="mt-1.5 w-full rounded-xl bg-[#0d0305] px-3 py-2 text-sm font-bold text-white border border-[#facc15]/40" />
+              <span class="mt-1 block text-[11px] text-white/60">Setting teammates up</span>
+            </div>
+
+            <div class="rounded-2xl bg-[#190508] p-3.5 border border-white/15">
+              <label for="sfSetPieces" class="block text-xs font-extrabold uppercase tracking-wider text-[#facc15]">5. Corners &amp; Free Kicks</label>
+              <input id="sfSetPieces" type="text" value="On corners &amp; free kicks, 1 free-kick goal" placeholder="e.g. Take corners, scored 1 free kick" class="mt-1.5 w-full rounded-xl bg-[#0d0305] px-3 py-2 text-sm font-bold text-white border border-[#facc15]/40" />
+              <span class="mt-1 block text-[11px] text-white/60">Dead balls &amp; deliveries into the box</span>
+            </div>
+
+            <div class="rounded-2xl bg-[#190508] p-3.5 border border-white/15">
+              <label for="sfShots" class="block text-xs font-extrabold uppercase tracking-wider text-[#facc15]">6. Shots / Saves</label>
+              <input id="sfShots" type="text" value="Testing the keeper regularly" placeholder="e.g. Lots of shots or big saves" class="mt-1.5 w-full rounded-xl bg-[#0d0305] px-3 py-2 text-sm font-bold text-white border border-[#facc15]/40" />
+              <span class="mt-1 block text-[11px] text-white/60">Efforts on goal or stops made</span>
+            </div>
+
+            <div class="rounded-2xl bg-[#190508] p-3.5 border border-white/15">
+              <label for="sfTackles" class="block text-xs font-extrabold uppercase tracking-wider text-[#facc15]">7. Tackles &amp; Winning It Back</label>
+              <input id="sfTackles" type="text" value="Strong tackles &amp; reading the game" placeholder="e.g. Winning tackles &amp; loose balls" class="mt-1.5 w-full rounded-xl bg-[#0d0305] px-3 py-2 text-sm font-bold text-white border border-[#facc15]/40" />
+              <span class="mt-1 block text-[11px] text-white/60">Tackles, blocks &amp; interceptions</span>
+            </div>
+
+            <div class="rounded-2xl bg-[#190508] p-3.5 border border-white/15">
+              <label for="sfFouls" class="block text-xs font-extrabold uppercase tracking-wider text-[#facc15]">8. Fouls &amp; Cards</label>
+              <input id="sfFouls" type="text" value="Few fouls, 1 yellow card" placeholder="e.g. A few fouls, 0 cards" class="mt-1.5 w-full rounded-xl bg-[#0d0305] px-3 py-2 text-sm font-bold text-white border border-[#facc15]/40" />
+              <span class="mt-1 block text-[11px] text-white/60">Keeping out of trouble with the ref</span>
+            </div>
+
+            <div class="rounded-2xl bg-[#190508] p-3.5 border border-white/15">
+              <label for="sfSignature" class="block text-xs font-extrabold uppercase tracking-wider text-[#facc15]">9. Best Sunday Strength</label>
+              <input id="sfSignature" type="text" value="Calm touch, clever passes &amp; dangerous corners" placeholder="e.g. Finishing, passing, work rate" class="mt-1.5 w-full rounded-xl bg-[#0d0305] px-3 py-2 text-sm font-bold text-white border border-[#facc15]/40" />
+              <span class="mt-1 block text-[11px] text-white/60">What the lads count on you for</span>
+            </div>
+          </div>
+
+          <!-- Five Core Arsenal Attributes Self-Rating Sliders -->
+          <div class="rounded-2xl bg-[#190508] p-4 sm:p-5 border border-[#facc15]/45 space-y-3.5">
+            <div class="text-center">
+              <span class="inline-block rounded-full bg-[#db0007] px-3 py-0.5 text-[10px] font-extrabold uppercase tracking-widest text-white">Ped's 5 Core Arsenal Attributes</span>
+              <p class="mt-1 text-xs text-white/75">Slide to set how strong each part of your game feels on a Sunday:</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              <div class="rounded-xl bg-[#0d0305] p-3 border border-white/10">
+                <div class="flex justify-between text-xs font-extrabold">
+                  <label for="attrEngine" class="text-[#facc15]">Engine &amp; Work Rate</label>
+                  <span id="attrEngineVal" class="text-white">86</span>
+                </div>
+                <input id="attrEngine" type="range" min="50" max="99" value="86" oninput="document.getElementById('attrEngineVal').textContent=this.value" class="mt-1.5 w-full accent-[#db0007] cursor-pointer" />
+                <span class="block text-[10px] text-white/60">Getting up and down &amp; chasing loose balls</span>
+              </div>
+
+              <div class="rounded-xl bg-[#0d0305] p-3 border border-white/10">
+                <div class="flex justify-between text-xs font-extrabold">
+                  <label for="attrTouch" class="text-[#facc15]">First Touch &amp; Composure</label>
+                  <span id="attrTouchVal" class="text-white">90</span>
+                </div>
+                <input id="attrTouch" type="range" min="50" max="99" value="90" oninput="document.getElementById('attrTouchVal').textContent=this.value" class="mt-1.5 w-full accent-[#db0007] cursor-pointer" />
+                <span class="block text-[10px] text-white/60">Controlling the ball cleanly under pressure</span>
+              </div>
+
+              <div class="rounded-xl bg-[#0d0305] p-3 border border-white/10">
+                <div class="flex justify-between text-xs font-extrabold">
+                  <label for="attrSetPiece" class="text-[#facc15]">Set-Piece Delivery</label>
+                  <span id="attrSetPieceVal" class="text-white">91</span>
+                </div>
+                <input id="attrSetPiece" type="range" min="50" max="99" value="91" oninput="document.getElementById('attrSetPieceVal').textContent=this.value" class="mt-1.5 w-full accent-[#db0007] cursor-pointer" />
+                <span class="block text-[10px] text-white/60">Corners, free kicks &amp; putting it on a plate</span>
+              </div>
+
+              <div class="rounded-xl bg-[#0d0305] p-3 border border-white/10">
+                <div class="flex justify-between text-xs font-extrabold">
+                  <label for="attrDarkArts" class="text-[#facc15]">Dark Arts &amp; Grit</label>
+                  <span id="attrDarkArtsVal" class="text-white">84</span>
+                </div>
+                <input id="attrDarkArts" type="range" min="50" max="99" value="84" oninput="document.getElementById('attrDarkArtsVal').textContent=this.value" class="mt-1.5 w-full accent-[#db0007] cursor-pointer" />
+                <span class="block text-[10px] text-white/60">Streetwise Sunday edge &amp; winning 50/50s</span>
+              </div>
+
+              <div class="rounded-xl bg-[#0d0305] p-3 border border-white/10 sm:col-span-2 lg:col-span-2">
+                <div class="flex justify-between text-xs font-extrabold">
+                  <label for="attrLeadership" class="text-[#facc15]">Leadership &amp; Vocal Presence</label>
+                  <span id="attrLeadershipVal" class="text-white">92</span>
+                </div>
+                <input id="attrLeadership" type="range" min="50" max="99" value="92" oninput="document.getElementById('attrLeadershipVal').textContent=this.value" class="mt-1.5 w-full accent-[#db0007] cursor-pointer" />
+                <span class="block text-[10px] text-white/60">Organising the boys &amp; keeping heads up</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-1 text-center">
+            <button type="submit" class="rounded-2xl bg-gradient-to-r from-[#db0007] via-[#dc2626] to-[#991b1b] px-8 py-3.5 text-sm sm:text-base font-black text-white border-2 border-[#facc15] shadow-xl hover:brightness-110 active:scale-[0.99] transition cursor-pointer">
+              Check My Arsenal Aura →
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- LOADING INDICATOR -->
+      <div id="scoutLoadingBox" class="hidden arsenal-card-dark rounded-3xl p-6 text-center border border-[#facc15]/60 space-y-2">
+        <div class="mx-auto h-9 w-9 animate-spin rounded-full border-4 border-[#facc15] border-t-transparent"></div>
+        <p class="text-sm font-black text-[#facc15]">Arsenal Aura is checking Ped’s Sunday League report...</p>
+        <p class="text-xs text-white/75">Matching your style to Arsenal players and putting together your Sunday tips.</p>
+      </div>
+
+      <!-- ARSENAL AURA & ATTRIBUTES DOSSIER OUTPUT (#scoutReportOutput) -->
+      <div id="scoutReportOutput" class="hidden space-y-5 text-center">
+        <div class="arsenal-card rounded-3xl p-6 sm:p-8 border-2 border-[#facc15] space-y-4 text-center">
+          <div class="flex flex-wrap items-center justify-center gap-2">
+            <span id="scoutMatchBadge" class="rounded-full bg-[#190508] px-4 py-1 text-xs font-black uppercase tracking-wider text-[#facc15] border border-[#facc15]">94% Arsenal Style Match</span>
+            <span id="scoutRoleTag" class="rounded-full bg-white px-3.5 py-1 text-xs font-black uppercase tracking-wider text-[#db0007]">Sunday League Maestro</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
+            <div class="rounded-2xl bg-[#190508]/95 p-5 border border-[#facc15]/60 text-center">
+              <span class="text-[11px] font-extrabold uppercase tracking-widest text-[#facc15]">Current Arsenal First-Team Twin</span>
+              <h3 id="scoutModernTwin" class="arsenal-display-font mt-1 text-2xl sm:text-3xl font-bold text-white">Martin Ødegaard</h3>
+              <p id="scoutModernWhy" class="mt-2 text-xs sm:text-sm leading-relaxed text-white/90"></p>
+            </div>
+
+            <div class="rounded-2xl bg-[#190508]/95 p-5 border border-[#facc15]/60 text-center">
+              <span class="text-[11px] font-extrabold uppercase tracking-widest text-[#facc15]">Arsenal Legend Twin</span>
+              <h3 id="scoutLegendTwin" class="arsenal-display-font mt-1 text-2xl sm:text-3xl font-bold text-white">Dennis Bergkamp</h3>
+              <p id="scoutLegendWhy" class="mt-2 text-xs sm:text-sm leading-relaxed text-white/90"></p>
+            </div>
+          </div>
+
+          <div class="mx-auto max-w-3xl rounded-2xl bg-white/95 p-4 sm:p-5 text-[#111318] shadow-md">
+            <div class="text-xs font-black uppercase tracking-wider text-[#db0007]">Arsenal Aura Verdict for Ped (#59)</div>
+            <p id="scoutVerdictQuote" class="mt-1.5 text-sm sm:text-base font-bold leading-relaxed text-[#111318]"></p>
+          </div>
+        </div>
+
+        <div class="arsenal-card-dark rounded-3xl p-6 space-y-4 text-center border border-[#facc15]/45">
+          <h4 class="text-lg sm:text-xl font-black text-[#facc15]">Ped’s 5 Arsenal Attributes</h4>
+          <div id="scoutBarsContainer" class="mx-auto max-w-3xl space-y-3.5 text-left"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-left">
+          <div class="arsenal-card-dark rounded-3xl p-6 space-y-3 border border-[#facc15]/45">
+            <span class="inline-block rounded-full bg-[#db0007] px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-white">1. Build on What You’re Best At</span>
+            <h4 class="text-lg font-black text-[#facc15]">Sunday Tips for Your Strongest Attributes</h4>
+            <ul id="scoutElevateList" class="space-y-2.5 text-xs sm:text-sm leading-relaxed text-white/90 list-none p-0"></ul>
+          </div>
+
+          <div class="arsenal-card-dark rounded-3xl p-6 space-y-3 border border-[#facc15]/45">
+            <span class="inline-block rounded-full bg-[#facc15] px-3 py-1 text-[11px] font-black uppercase tracking-wider text-[#120406]">2. Extra Tricks From the Squad</span>
+            <h4 class="text-lg font-black text-white">Handy Arsenal Moves to Try Out</h4>
+            <ul id="scoutUnlockList" class="space-y-2.5 text-xs sm:text-sm leading-relaxed text-white/90 list-none p-0"></ul>
+          </div>
+        </div>
+
+        <div class="arsenal-card-dark rounded-3xl p-6 space-y-4 text-center border-2 border-[#facc15]/50">
+          <h4 class="text-lg sm:text-xl font-black text-[#facc15]">Ask Arsenal Aura Another Question</h4>
+          <p class="text-xs text-white/80">Tap a quick question below or ask anything else about corners, free kicks, Sunday pacing, or playing smart.</p>
+          <div class="flex flex-wrap justify-center gap-2">
+            <button type="button" onclick="askScoutFollowUp('How can I whip in better corners and free kicks on Sunday?')" class="rounded-xl bg-[#190508] px-3 py-1.5 text-xs font-bold text-[#facc15] border border-[#facc15]/40 hover:bg-[#db0007] hover:text-white cursor-pointer">
+              Better corners &amp; free kicks?
+            </button>
+            <button type="button" onclick="askScoutFollowUp('How do I play smart and tough on Sunday without picking up silly bookings?')" class="rounded-xl bg-[#190508] px-3 py-1.5 text-xs font-bold text-[#facc15] border border-[#facc15]/40 hover:bg-[#db0007] hover:text-white cursor-pointer">
+              Playing smart without cards?
+            </button>
+            <button type="button" onclick="askScoutFollowUp('Give me an easy 10-minute warm-up before a Sunday match.')" class="rounded-xl bg-[#190508] px-3 py-1.5 text-xs font-bold text-[#facc15] border border-[#facc15]/40 hover:bg-[#db0007] hover:text-white cursor-pointer">
+              Easy 10-min Sunday warm-up?
+            </button>
+          </div>
+          <div id="scoutFollowUpThread" class="mx-auto max-w-3xl space-y-2.5 text-left"></div>
+          <form onsubmit="handleScoutFollowUpSubmit(event)" class="mx-auto max-w-3xl flex flex-col sm:flex-row gap-2.5">
+            <input
+              id="scoutFollowUpInput"
+              type="text"
+              placeholder="Ask Arsenal Aura a question in plain English..."
+              class="flex-1 rounded-2xl bg-[#190508] px-4 py-3 text-sm font-semibold text-white placeholder-white/45 border border-[#facc15]/50 focus:border-[#facc15] focus:outline-none"
+            />
+            <button type="submit" class="rounded-2xl bg-[#db0007] px-5 py-3 text-sm font-extrabold text-white border border-[#facc15] hover:bg-[#b91c1c] cursor-pointer">
+              Ask →
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    /* =========================================================================
+       SPLASH RIBBONS, POPPERS & VIEW NAVIGATION
+       ========================================================================= */
+    const RIBBON_PALETTE = [
+      { bg: '#e50914', metallic: true },
+      { bg: '#facc15', metallic: true },
+      { bg: '#ffffff', metallic: false },
+      { bg: '#dc2626', metallic: false },
+      { bg: '#f59e0b', metallic: true },
+      { bg: '#fff8e7', metallic: false }
+    ];
+
+    let popperParticles = [];
+    let popperAnimId = null;
+
+    function isSplashActive() {
+      const splash = document.getElementById('birthdaySplash');
+      return Boolean(splash && !splash.classList.contains('splash-hidden'));
+    }
+
+    function renderSplashRibbons() {
+      const stage = document.getElementById('splashRibbonStage');
+      if (!stage) return;
+      stage.innerHTML = '';
+
+      if (!isSplashActive()) {
+        clearSplashCelebration();
+        return;
+      }
+
+      const count = 44;
+      for (let i = 0; i < count; i++) {
+        const swatch = RIBBON_PALETTE[i % RIBBON_PALETTE.length];
+        const ribbon = document.createElement('div');
+        ribbon.className = 'splash-ribbon' + (swatch.metallic ? ' splash-ribbon--metallic' : '');
+        const leftPct = ((i * 7.3) % 98) + 1;
+        const widthPx = 7 + (i % 5) * 2;
+        const heightPx = 22 + (i % 6) * 6;
+        const durationSec = 4.5 + (i % 7) * 0.75;
+        const delaySec = -((i * 0.65) % durationSec);
+
+        ribbon.style.left = `${leftPct}%`;
+        ribbon.style.width = `${widthPx}px`;
+        ribbon.style.height = `${heightPx}px`;
+        ribbon.style.backgroundColor = swatch.bg;
+        ribbon.style.animationDuration = `${durationSec}s`;
+        ribbon.style.animationDelay = `${delaySec}s`;
+        stage.appendChild(ribbon);
+      }
+    }
+
+    function resizePoppersCanvas() {
+      const canvas = document.getElementById('poppersCanvas');
+      if (!canvas) return;
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+
+    function triggerCelebrationBurst() {
+      if (!isSplashActive()) {
+        clearSplashCelebration();
+        return;
+      }
+
+      resizePoppersCanvas();
+      renderSplashRibbons();
+
+      const w = window.innerWidth || 800;
+      const h = window.innerHeight || 600;
+      const origins = [
+        { x: w * 0.15, y: h * 0.65, vxBase: 3.5, vyBase: -10.5 },
+        { x: w * 0.5, y: h * 0.45, vxBase: 0, vyBase: -11.5 },
+        { x: w * 0.85, y: h * 0.65, vxBase: -3.5, vyBase: -10.5 }
+      ];
+
+      origins.forEach((origin) => {
+        for (let i = 0; i < 42; i++) {
+          const swatch = RIBBON_PALETTE[(i + Math.floor(Math.random() * RIBBON_PALETTE.length)) % RIBBON_PALETTE.length];
+          const angle = -Math.PI / 2 + (Math.random() - 0.5) * 1.35;
+          const speed = 5 + Math.random() * 8.5;
+          popperParticles.push({
+            x: origin.x + (Math.random() - 0.5) * 30,
+            y: origin.y + (Math.random() - 0.5) * 20,
+            vx: Math.cos(angle) * speed + origin.vxBase * 0.45,
+            vy: Math.sin(angle) * speed + origin.vyBase * 0.35,
+            gravity: 0.24 + Math.random() * 0.1,
+            w: 6 + Math.random() * 7,
+            h: 4 + Math.random() * 5,
+            rot: Math.random() * Math.PI * 2,
+            vRot: (Math.random() - 0.5) * 0.22,
+            color: swatch.bg,
+            alpha: 1
+          });
+        }
+      });
+
+      if (!popperAnimId) {
+        popperAnimId = requestAnimationFrame(stepPoppers);
+      }
+    }
+
+    function stepPoppers() {
+      const canvas = document.getElementById('poppersCanvas');
+      if (!canvas) return;
+
+      if (!isSplashActive()) {
+        clearSplashCelebration();
+        return;
+      }
+
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      popperParticles = popperParticles.filter((p) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += p.gravity;
+        p.vx *= 0.99;
+        p.rot += p.vRot;
+        if (p.y > canvas.height * 0.82) {
+          p.alpha -= 0.03;
+        }
+        if (p.alpha <= 0) return false;
+
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, p.alpha);
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.restore();
+        return true;
+      });
+
+      if (popperParticles.length > 0 && isSplashActive()) {
+        popperAnimId = requestAnimationFrame(stepPoppers);
+      } else {
+        popperAnimId = null;
+      }
+    }
+
+    function clearSplashCelebration() {
+      const stage = document.getElementById('splashRibbonStage');
+      if (stage) stage.innerHTML = '';
+      popperParticles = [];
+      if (popperAnimId) {
+        cancelAnimationFrame(popperAnimId);
+        popperAnimId = null;
+      }
+      const canvas = document.getElementById('poppersCanvas');
+      if (canvas) {
+        const ctx = canvas.getContext('2d');
+        if (ctx) ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+    }
+
+    function openDrawer() {
+      const drawer = document.getElementById('burgerDrawer');
+      const backdrop = document.getElementById('burgerBackdrop');
+      if (drawer) drawer.classList.remove('translate-x-full');
+      if (backdrop) backdrop.classList.remove('hidden');
+    }
+
+    function closeDrawer() {
+      const drawer = document.getElementById('burgerDrawer');
+      const backdrop = document.getElementById('burgerBackdrop');
+      if (drawer) drawer.classList.add('translate-x-full');
+      if (backdrop) backdrop.classList.add('hidden');
+    }
+
+    function navigateToView(viewId) {
+      const splash = document.getElementById('birthdaySplash');
+      if (splash) splash.classList.add('splash-hidden');
+      clearSplashCelebration();
+
+      document.querySelectorAll('.archive-view').forEach((sec) => {
+        sec.classList.add('hidden');
+      });
+      const target = document.getElementById(viewId);
+      if (target) {
+        target.classList.remove('hidden');
+      }
+      if (viewId === 'view-arena') {
+        mountArenaVideos();
+      }
+      closeDrawer();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function enterMainHub() {
+      navigateToView('view-home');
+    }
+
+    function replayBirthdaySplash() {
+      closeDrawer();
+      const splash = document.getElementById('birthdaySplash');
+      if (splash) {
+        splash.classList.remove('splash-hidden');
+      }
+      triggerCelebrationBurst();
+    }
+
+    function mountArenaVideos() {
+      document.querySelectorAll('.yt-embed-shell').forEach((shell) => {
+        if (shell.dataset.mounted === 'true') return;
+        const vidId = shell.dataset.ytId;
+        const vidTitle = shell.dataset.ytTitle || 'Arsenal Archive Highlight';
+        if (!vidId) return;
+        const iframe = document.createElement('iframe');
+        iframe.src = `https://www.youtube.com/embed/${vidId}?rel=0`;
+        iframe.title = vidTitle;
+        iframe.className = 'h-full w-full border-0';
+        iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+        iframe.allowFullscreen = true;
+        shell.innerHTML = '';
+        shell.appendChild(iframe);
+        shell.dataset.mounted = 'true';
+      });
+    }
+
+    /* =========================================================================
+       ARSENAL AUDIO
+       ========================================================================= */
+    const AUDIO_EPISODES = {
+      'Title Charge': {
+        title: 'Margin Calls & Late-Spring Nerve in North London',
+        runtime: 'Archive Audio Feature • 4 Chapters',
+        chapters: [
+          {
+            heading: 'Chapter 1 • Early-Season Foundations',
+            body: 'Title races are rarely settled in May alone. When Arsenal grind out narrow away wins in tight autumn fixtures—where opponents sit deep with two banks of four—set-piece routines and quick recoveries on turnovers make all the difference.'
+          },
+          {
+            heading: 'Chapter 2 • Keeping Standards High Across the Squad',
+            body: 'Keeping pressing energy high across league, cup, and European nights relies on clear roles and fresh legs coming on to hold territory in the closing stages.'
+          },
+          {
+            heading: 'Chapter 3 • Setting the Tone at Emirates Stadium',
+            body: 'An early goal at N5 changes the entire afternoon: visitors are forced out of their deep shape, opening passing lanes for cutbacks across the penalty area.'
+          },
+          {
+            heading: 'Chapter 4 • Composure When the Pressure Builds',
+            body: 'In the final stretch, calm decision-making on the ball and solid defending turn tight leads into controlled wins.'
+          }
+        ]
+      },
+      'Highbury Era': {
+        title: 'Marble Halls, Clock End Roar & Chapman’s Blueprint',
+        runtime: 'Archive Audio Feature • 4 Chapters',
+        chapters: [
+          {
+            heading: 'Chapter 1 • Crossing the Thames to Highbury in 1913',
+            body: 'Leaving Woolwich for Highbury gave the club a permanent North London home. Over the decades, the Marble Halls, the East Stand clock, and the North Bank turned matchdays into a tradition.'
+          },
+          {
+            heading: 'Chapter 2 • Herbert Chapman & The Red Shirt With White Sleeves',
+            body: 'In the 1930s, Herbert Chapman adapted the club’s shape and introduced white sleeves so players could spot teammates cleanly across the pitch.'
+          },
+          {
+            heading: 'Chapter 3 • 1971 Double & Anfield 1989',
+            body: 'Highbury witnessed Bertie Mee’s 1971 Double team and later the drama of May 1989, when Arsenal went to Anfield needing a two-goal win and scored in stoppage time through Michael Thomas.'
+          },
+          {
+            heading: 'Chapter 4 • Moving Next Door in 2006',
+            body: 'When Highbury closed its doors for league football in May 2006, its history carried straight next door to Emirates Stadium.'
+          }
+        ]
+      },
+      'Invincibles': {
+        title: 'Inside the 2003–04 Unbeaten League Season',
+        runtime: 'Archive Audio Feature • 4 Chapters',
+        chapters: [
+          {
+            heading: 'Chapter 1 • Thirty-Eight Matches Without Defeat',
+            body: 'Across the 2003–04 Premier League campaign, Arsenal played 38 league games, winning 26 and drawing 12 without losing a single match.'
+          },
+          {
+            heading: 'Chapter 2 • Power, Pace & Clean Football',
+            body: 'Patrick Vieira and Gilberto Silva anchored midfield battles while Thierry Henry, Robert Pires, Freddie Ljungberg, and Dennis Bergkamp combined speed, movement, and sharp finishing.'
+          },
+          {
+            heading: 'Chapter 3 • Rescuing Points When Legs Grew Heavy',
+            body: 'Unbeaten runs rely on resilience—late goals, big saves by Jens Lehmann, and firm defending from Sol Campbell, Kolo Touré, Lauren, and Ashley Cole.'
+          },
+          {
+            heading: 'Chapter 4 • Clinching the Title & The Gold Trophy',
+            body: 'Finishing unbeaten across all 38 league matches earned Arsenal a special solid gold Premier League trophy.'
+          }
+        ]
+      }
+    };
+
+    let currentAudioTopic = 'Title Charge';
+    let audioCtx = null;
+
+    function playWarmAudioChime() {
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        if (!audioCtx) audioCtx = new AudioContextClass();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(523.25, now);
+        osc.frequency.setValueAtTime(659.25, now + 0.12);
+        gain.gain.setValueAtTime(0.06, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.36);
+      } catch (_) {}
+    }
+
+    function renderAudioEpisode(topic) {
+      currentAudioTopic = AUDIO_EPISODES[topic] ? topic : 'Title Charge';
+      const ep = AUDIO_EPISODES[currentAudioTopic];
+
+      document.querySelectorAll('.audio-tab-btn').forEach((btn) => {
+        const active = btn.dataset.audioTopic === currentAudioTopic;
+        btn.className = active
+          ? 'audio-tab-btn rounded-2xl bg-gradient-to-r from-[#db0007] to-[#991b1b] px-5 py-3 text-xs sm:text-sm font-black text-white border-2 border-[#facc15] shadow-lg transition cursor-pointer'
+          : 'audio-tab-btn rounded-2xl bg-[#190508] px-5 py-3 text-xs sm:text-sm font-black text-white border border-[#f5c518]/50 shadow-md hover:-translate-y-0.5 transition cursor-pointer';
+      });
+
+      const badge = document.getElementById('episodeTopicBadge');
+      const titleEl = document.getElementById('episodeTitle');
+      const metaEl = document.getElementById('episodeRuntimeMeta');
+      const listEl = document.getElementById('episodeDialogueList');
+
+      if (badge) badge.textContent = currentAudioTopic;
+      if (titleEl) titleEl.textContent = ep.title;
+      if (metaEl) metaEl.textContent = ep.runtime;
+      if (!listEl) return;
+
+      listEl.innerHTML = '';
+      ep.chapters.forEach((chap, idx) => {
+        const card = document.createElement('div');
+        card.className = 'mx-auto max-w-3xl rounded-2xl bg-[#140407]/95 p-4 border border-[#facc15]/35 text-center space-y-2';
+        card.innerHTML = `
+          <div class="text-xs font-black uppercase tracking-wider text-[#facc15]">${chap.heading}</div>
+          <p class="text-xs sm:text-sm leading-relaxed text-[#fff8e7]/90">${chap.body}</p>
+          <button type="button" onclick="speakChapter(${idx})" class="mt-1 rounded-xl bg-[#db0007] px-4 py-1.5 text-xs font-extrabold text-white border border-[#facc15]/70 hover:bg-[#b91c1c] cursor-pointer">
+            ▶ Listen to Chapter ${idx + 1}
+          </button>
+        `;
+        listEl.appendChild(card);
+      });
+    }
+
+    function speakTextSequence(text, label) {
+      stopSpeech();
+      playWarmAudioChime();
+      const bar = document.getElementById('audioNowPlayingBar');
+      if (bar) bar.textContent = `Now playing: ${label}`;
+
+      if (!('speechSynthesis' in window)) {
+        if (bar) bar.textContent = `Reading feature: ${label} — text shown above.`;
+        return;
+      }
+
+      try {
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'en-GB';
+        utter.rate = 0.98;
+        utter.onend = () => {
+          if (bar) bar.textContent = `Finished: ${label}`;
+        };
+        window.speechSynthesis.speak(utter);
+      } catch (_) {}
+    }
+
+    function speakChapter(index) {
+      const ep = AUDIO_EPISODES[currentAudioTopic];
+      if (!ep || !ep.chapters[index]) return;
+      const chap = ep.chapters[index];
+      speakTextSequence(`${chap.heading}. ${chap.body}`, `${currentAudioTopic} — ${chap.heading}`);
+    }
+
+    function playFilteredEpisode() {
+      const ep = AUDIO_EPISODES[currentAudioTopic];
+      if (!ep) return;
+      const fullText = ep.chapters.map((c) => `${c.heading}. ${c.body}`).join(' ');
+      speakTextSequence(fullText, `${ep.title} (Full Feature)`);
+    }
+
+    function stopSpeech() {
+      try {
+        if ('speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+        }
+      } catch (_) {}
+      const bar = document.getElementById('audioNowPlayingBar');
+      if (bar) bar.textContent = 'Audio stopped. Select any chapter or press Play Full Audio.';
+    }
+
+    /* =========================================================================
+       ARSENAL ALERTS
+       ========================================================================= */
+    const ARSENAL_ALERTS = [
+      { tag: 'GOAL FLASH', time: 'Matchday Flash', text: 'Saka cuts inside from the right wing and curls an early opener past the keeper at Emirates Stadium.' },
+      { tag: 'SQUAD', time: 'Training Note', text: 'Sharp session working on compact shape, clean switching of play, and quick movement in the box.' },
+      { tag: 'TOUCHLINE', time: 'Matchday Note', text: 'High energy on the press right after losing the ball to keep opponents pinned back.' }
+    ];
+
+    function filterAlerts(tag) {
+      const container = document.getElementById('alertsContainer');
+      if (!container) return;
+      const items = tag === 'ALL' ? ARSENAL_ALERTS : ARSENAL_ALERTS.filter((a) => a.tag === tag);
+      container.innerHTML = items.map((item) => `
+        <div class="mx-auto max-w-3xl rounded-2xl bg-[#140407]/90 px-4 py-3 border border-[#f5c518]/30 flex flex-col sm:flex-row items-center justify-between gap-2 text-center">
+          <span class="rounded-full bg-[#db0007] px-2.5 py-0.5 text-[11px] font-extrabold text-white border border-[#facc15]/50">${item.tag}</span>
+          <p class="text-xs sm:text-sm font-medium text-[#fff8e7] flex-1">${item.text}</p>
+          <span class="text-[11px] font-bold text-[#facc15]">${item.time}</span>
+        </div>
+      `).join('');
+    }
+
+    /* =========================================================================
+       ARSENAL A-Z
+       ========================================================================= */
+    const ALPHABET_DATA = {
+      A: { term: 'Anfield ’89', story: 'On 26 May 1989 at Anfield, Arsenal needed a two-goal win over Liverpool to claim the title. Alan Smith scored first before Michael Thomas raced through in stoppage time to make it 2–0.', answer: 'Michael Thomas scored the stoppage-time winner at Anfield in 1989.', img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Arsenal_Stadium_Highbury_east_facade.jpg?width=480' },
+      B: { term: 'Dennis Bergkamp', story: 'Dennis Bergkamp brought sublime first touch, vision, and unforgettable goals—from his Newcastle turn in 2002 to league titles and FA Cups.', answer: 'Dennis Bergkamp won three Premier League titles and four FA Cups with Arsenal.', img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Arsenal_Stadium_Highbury_east_facade.jpg?width=480' },
+      C: { term: 'Clock End', story: 'Iconic Highbury stand famed for its clock and passionate Arsenal supporters, celebrated again in Emirates Stadium.', answer: 'The Clock End is Arsenal’s historic supporter end.', img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Arsenal_Stadium_interior_Clock_End.jpg?width=480' },
+      D: { term: 'Dial Square (1886)', story: 'Founded by workers at Dial Square in Woolwich in late 1886, the club became Royal Arsenal before moving north to Highbury in 1913.', answer: 'Arsenal began as Dial Square in Woolwich in 1886.', img: 'https://placehold.co/320x220/190508/facc15?text=DIAL+SQUARE+1886' },
+      E: { term: 'Emirates Stadium', story: 'Opened in 2006 in North London, Emirates Stadium has hosted FA Cup wins, European nights, and title challenges.', answer: 'Emirates Stadium opened in 2006.', img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Emirates_Stadium_Arsenal.jpg?width=480' },
+      F: { term: 'FA Cup Kings (14)', story: 'Arsenal hold the record for the most FA Cup victories in English football history with 14 trophies lifted.', answer: 'Arsenal have won a record 14 FA Cups.', img: 'https://placehold.co/320x220/190508/facc15?text=14+FA+CUPS' },
+      G: { term: 'George Graham & 1971 Double', story: 'A key player in the 1970–71 Double side, George Graham later returned as manager to win league titles in 1989 and 1991 plus domestic cups.', answer: 'George Graham won trophies both as a player and as Arsenal manager.', img: 'https://placehold.co/320x220/190508/facc15?text=GEORGE+GRAHAM' },
+      H: { term: 'Thierry Henry', story: 'Arsenal’s all-time leading scorer with 228 goals across all competitions, famous for pace, composure, and curled finishes.', answer: 'Thierry Henry scored 228 goals for Arsenal.', img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Thierry_Henry.jpg?width=400' },
+      I: { term: 'The Invincibles (2003–04)', story: 'Go through 38 Premier League games unbeaten—26 wins and 12 draws—and earn your place forever as the Invincibles.', answer: 'Arsenal went 38 league games unbeaten in 2003–04.', img: 'https://placehold.co/320x220/190508/facc15?text=INVINCIBLES' },
+      J: { term: 'Jens Lehmann', story: 'Goalkeeper throughout the 2003–04 unbeaten run and penalty shootout hero in the 2005 FA Cup Final.', answer: 'Jens Lehmann kept goal for the Invincibles and saved in the 2005 FA Cup shootout.', img: 'https://placehold.co/320x220/190508/facc15?text=JENS+LEHMANN' },
+      K: { term: 'Keown & The Back Line', story: 'Martin Keown joined Tony Adams, Lee Dixon, and Nigel Winterburn in a disciplined and commanding defensive line.', answer: 'Adams, Dixon, Winterburn, and Keown anchored Arsenal’s back four.', img: 'https://placehold.co/320x220/190508/facc15?text=BACK+FOUR' },
+      L: { term: 'Liam Brady', story: 'Left-footed midfield star who shone in Arsenal’s three straight FA Cup finals from 1978 to 1980 and set up Alan Sunderland’s 1979 winner.', answer: 'Liam Brady set up the 1979 FA Cup winning goal.', img: 'https://placehold.co/320x220/190508/facc15?text=LIAM+BRADY' },
+      M: { term: 'Marble Halls', story: 'The famous entrance hall inside Highbury’s East Stand, preserved as a classic piece of Arsenal heritage.', answer: 'The Marble Halls sit inside Highbury’s historic East Stand.', img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Arsenal_Stadium_Highbury_east_facade.jpg?width=480' },
+      N: { term: 'North Bank & North London', story: 'From Highbury’s North Bank to Emirates Stadium, North London supporters back the club through every chapter.', answer: 'North London is Arsenal’s home territory.', img: 'https://commons.wikimedia.org/wiki/Special:FilePath/London_Emirates_Stadium_arsenal.jpg?width=480' },
+      O: { term: 'Overmars & 1998 Double', story: 'Marc Overmars’s speed on the wing helped drive the 1997–98 League and FA Cup Double.', answer: 'Arsenal won the League and FA Cup Double in 1997–98.', img: 'https://placehold.co/320x220/190508/facc15?text=1998+DOUBLE' },
+      P: { term: 'Robert Pires', story: 'Stylish French winger whose goals, assists, and flair lit up the 2001–02 Double and 2003–04 Invincibles.', answer: 'Robert Pires won two Premier League titles and three FA Cups with Arsenal.', img: 'https://placehold.co/320x220/190508/facc15?text=ROBERT+PIRES' },
+      Q: { term: 'Quality & Conviction', story: 'Playing brave, attacking football in red and white with high standards every week.', answer: 'Attacking football and high standards define Arsenal’s style.', img: 'https://placehold.co/320x220/190508/facc15?text=ARSENAL+DNA' },
+      R: { term: 'Aaron Ramsey', story: 'Scored extra-time FA Cup Final winners at Wembley in both 2014 against Hull City and 2017 against Chelsea.', answer: 'Aaron Ramsey scored winning goals in the 2014 and 2017 FA Cup Finals.', img: 'https://placehold.co/320x220/190508/facc15?text=AARON+RAMSEY' },
+      S: { term: 'Bukayo Saka', story: 'Hale End graduate and star forward who has become a pillar of Arsenal in North London.', answer: 'Bukayo Saka came through the Arsenal Academy.', img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Bukayo_Saka.jpg?width=400' },
+      T: { term: 'Tony Adams', story: 'Club captain across three decades who lifted top-flight titles in four different decades with Arsenal.', answer: 'Tony Adams captained Arsenal to league titles across four decades.', img: 'https://placehold.co/320x220/190508/facc15?text=TONY+ADAMS' },
+      U: { term: 'Unbeaten 49', story: 'Arsenal stretched their top-flight unbeaten run to 49 matches across the 2003–04 and 2004–05 seasons.', answer: 'Arsenal’s unbeaten league run reached 49 games.', img: 'https://placehold.co/320x220/190508/facc15?text=49+UNBEATEN' },
+      V: { term: 'Patrick Vieira', story: 'Commanding captain of the Invincibles who combined power, tackling, and composure in midfield.', answer: 'Patrick Vieira captained the 2003–04 Invincibles.', img: 'https://placehold.co/320x220/190508/facc15?text=PATRICK+VIEIRA' },
+      W: { term: 'Arsène Wenger', story: 'Arsenal’s longest-serving manager (1996–2018), winning three Premier League titles, seven FA Cups, and the 2003–04 unbeaten season.', answer: 'Arsène Wenger managed Arsenal for 22 years and won three league titles.', img: 'https://placehold.co/320x220/190508/facc15?text=ARSENE+WENGER' },
+      X: { term: 'eXtra Time Wembley Drama', story: 'From Alan Sunderland in 1979 to Aaron Ramsey’s extra-time strike in 2014, cup finals have brought unforgettable late drama.', answer: 'Arsenal lifted the 2014 FA Cup after an extra-time winner.', img: 'https://placehold.co/320x220/190508/facc15?text=WEMBLEY+DRAMA' },
+      Y: { term: 'Youth Pathway (Hale End)', story: 'From academy classics to Bukayo Saka, Ethan Nwaneri, and Myles Lewis-Skelly, youth football remains central to Arsenal.', answer: 'Arsenal’s academy pathway connects youth players to the first team.', img: 'https://commons.wikimedia.org/wiki/Special:FilePath/1_Myles_Lewis-Skelly_arsenal_2025_(cropped).jpg?width=400' },
+      Z: { term: 'Zero Defeats in 2003–04', story: 'Thirty-eight league matches played, zero losses recorded—a landmark in Arsenal history.', answer: 'Arsenal finished 2003–04 with zero Premier League defeats.', img: 'https://placehold.co/320x220/190508/facc15?text=ZERO+DEFEATS' }
+    };
+
+    let currentAlphaLetter = 'A';
+
+    function initAlphabet() {
+      const wrap = document.getElementById('alphabetButtons');
+      if (!wrap) return;
+      wrap.innerHTML = '';
+      'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach((ch) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = ch;
+        btn.className = 'h-9 w-9 rounded-xl bg-[#190508] text-xs font-black text-white border border-[#f5c518]/40 hover:border-[#facc15] hover:bg-[#db0007] transition cursor-pointer';
+        btn.addEventListener('click', () => selectAlphabetLetter(ch));
+        wrap.appendChild(btn);
+      });
+      selectAlphabetLetter('A');
+    }
+
+    function selectAlphabetLetter(ch) {
+      currentAlphaLetter = ch;
+      const entry = ALPHABET_DATA[ch] || ALPHABET_DATA.A;
+      document.getElementById('alphaLetterBadge').textContent = ch;
+      document.getElementById('alphaTermTitle').textContent = entry.term;
+      document.getElementById('alphaStoryText').textContent = entry.story;
+      const img = document.getElementById('alphaVisualImg');
+      if (img && entry.img) img.src = entry.img;
+      document.getElementById('alphaQuickCheckBox').classList.add('hidden');
+      document.getElementById('alphaAudioStatus').classList.add('hidden');
+    }
+
+    function listenToLetterStory() {
+      const entry = ALPHABET_DATA[currentAlphaLetter] || ALPHABET_DATA.A;
+      const statusEl = document.getElementById('alphaAudioStatus');
+      if (statusEl) {
+        statusEl.textContent = `Playing A–Z Note for ${currentAlphaLetter}: ${entry.term}`;
+        statusEl.classList.remove('hidden');
+      }
+      speakTextSequence(`${entry.term}. ${entry.story}`, `Arsenal A–Z (${currentAlphaLetter})`);
+    }
+
+    function toggleQuickCheckAnswer() {
+      const entry = ALPHABET_DATA[currentAlphaLetter] || ALPHABET_DATA.A;
+      const box = document.getElementById('alphaQuickCheckBox');
+      if (!box) return;
+      box.textContent = entry.answer;
+      box.classList.toggle('hidden');
+    }
+
+    /* =========================================================================
+       ARSENAL ARCADE GAMES
+       ========================================================================= */
+    function switchArcadeGame(gameId) {
+      document.querySelectorAll('.arcade-game-panel').forEach((panel) => {
+        panel.classList.add('hidden');
+      });
+      const panel = document.getElementById(gameId);
+      if (panel) panel.classList.remove('hidden');
+
+      document.querySelectorAll('.arcade-tab-btn').forEach((btn) => {
+        const active = btn.dataset.arcadeGame === gameId;
+        btn.className = active
+          ? 'arcade-tab-btn rounded-xl bg-[#db0007] px-3.5 py-2 text-xs font-extrabold text-white border-2 border-[#facc15] cursor-pointer'
+          : 'arcade-tab-btn rounded-xl bg-[#190508] px-3.5 py-2 text-xs font-extrabold text-white border border-[#f5c518]/40 cursor-pointer';
+      });
+    }
+
+    const TRIVIA_BANK = [
+      { q: 'In which year was Arsenal founded as Dial Square in Woolwich?', opts: ['1886', '1893', '1913', '1930'], ans: '1886' },
+      { q: 'How many Premier League matches did the 2003–04 Invincibles lose?', opts: ['0', '1', '2', '3'], ans: '0' },
+      { q: 'Who scored Arsenal’s stoppage-time second goal at Anfield in May 1989?', opts: ['Michael Thomas', 'Alan Smith', 'Tony Adams', 'Ian Wright'], ans: 'Michael Thomas' },
+      { q: 'How many FA Cup trophies have Arsenal won in total?', opts: ['14', '12', '10', '8'], ans: '14' }
+    ];
+    let triviaIdx = 0;
+    let triviaScore = 0;
+
+    function renderTriviaQuestion() {
+      const item = TRIVIA_BANK[triviaIdx % TRIVIA_BANK.length];
+      document.getElementById('triviaQuestion').textContent = item.q;
+      document.getElementById('triviaFeedback').textContent = '';
+      const box = document.getElementById('triviaOptions');
+      box.innerHTML = '';
+      item.opts.forEach((opt) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = opt;
+        btn.className = 'rounded-xl bg-[#190508] px-4 py-2.5 text-xs sm:text-sm font-extrabold text-white border border-[#f5c518]/45 hover:border-[#facc15] hover:bg-[#db0007] transition cursor-pointer';
+        btn.addEventListener('click', () => {
+          if (opt === item.ans) {
+            triviaScore += 10;
+            document.getElementById('triviaScore').textContent = triviaScore;
+            document.getElementById('triviaFeedback').textContent = `Spot on! ${item.ans} (+10 pts)`;
+          } else {
+            document.getElementById('triviaFeedback').textContent = `Not quite — the answer is ${item.ans}.`;
+          }
+        });
+        box.appendChild(btn);
+      });
+    }
+
+    function nextTriviaQuestion() {
+      triviaIdx += 1;
+      renderTriviaQuestion();
+    }
+
+    const GOONER_BANK = [
+      {
+        name: 'Thierry Henry',
+        clues: ['Scored 228 goals across all competitions for Arsenal.', 'Golden Boot winner and key forward of the 2003–04 Invincibles.', 'Famous for composed side-footed finishes into the far corner.'],
+        choices: ['Thierry Henry', 'Dennis Bergkamp', 'Robert Pires', 'Ian Wright']
+      },
+      {
+        name: 'Bukayo Saka',
+        clues: ['Came through the Hale End youth setup in North London.', 'Left-footed right winger known for direct runs and big goals.', 'A favourite in big Emirates Stadium nights.'],
+        choices: ['Bukayo Saka', 'Ethan Nwaneri', 'Aaron Ramsey', 'Theo Walcott']
+      }
+    ];
+    let goonerIdx = 0;
+    let goonerClueCount = 1;
+    let goonerTotalScore = 0;
+
+    function renderGoonerRound() {
+      const g = GOONER_BANK[goonerIdx % GOONER_BANK.length];
+      const avail = Math.max(10, 40 - (goonerClueCount - 1) * 10);
+      document.getElementById('goonerAvailablePts').textContent = avail;
+      document.getElementById('goonerFeedback').textContent = '';
+      document.getElementById('goonerAssistBox').classList.add('hidden');
+      const ul = document.getElementById('goonerCluesList');
+      ul.innerHTML = g.clues.slice(0, goonerClueCount).map((c) => `<li>• ${c}</li>`).join('');
+    }
+
+    function unlockNextGoonerClue() {
+      const g = GOONER_BANK[goonerIdx % GOONER_BANK.length];
+      if (goonerClueCount < g.clues.length) {
+        goonerClueCount += 1;
+        renderGoonerRound();
+      } else {
+        document.getElementById('goonerFeedback').textContent = 'All clues unlocked!';
+      }
+    }
+
+    function showGoonerAssist() {
+      const g = GOONER_BANK[goonerIdx % GOONER_BANK.length];
+      const box = document.getElementById('goonerAssistBox');
+      box.classList.remove('hidden');
+      box.classList.add('grid');
+      box.innerHTML = '';
+      g.choices.forEach((choice) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = choice;
+        btn.className = 'rounded-xl bg-[#190508] px-3 py-2 text-xs font-extrabold text-white border border-[#facc15]/50 hover:bg-[#db0007] cursor-pointer';
+        btn.addEventListener('click', () => {
+          if (choice === g.name) {
+            const pts = Math.max(10, 40 - (goonerClueCount - 1) * 10);
+            goonerTotalScore += pts;
+            document.getElementById('goonerTotalScore').textContent = goonerTotalScore;
+            document.getElementById('goonerFeedback').textContent = `Correct! It is ${g.name} (+${pts} pts).`;
+          } else {
+            document.getElementById('goonerFeedback').textContent = `Try another clue or choice!`;
+          }
+        });
+        box.appendChild(btn);
+      });
+    }
+
+    function nextMysteryGooner() {
+      goonerIdx += 1;
+      goonerClueCount = 1;
+      renderGoonerRound();
+    }
+
+    const LINEUP_POOLS = {
+      "Anfield '89": ['John Lukic', 'Lee Dixon', 'Tony Adams', 'Steve Bould', 'Nigel Winterburn', 'Michael Thomas', 'David Rocastle', 'Kevin Richardson', 'Perry Groves', 'Alan Smith', 'Paul Merson'],
+      '1998 Double XI': ['David Seaman', 'Lee Dixon', 'Tony Adams', 'Steve Bould', 'Nigel Winterburn', 'Ray Parlour', 'Patrick Vieira', 'Emmanuel Petit', 'Marc Overmars', 'Dennis Bergkamp', 'Ian Wright'],
+      '2003–04 Invincibles': ['Jens Lehmann', 'Lauren', 'Sol Campbell', 'Kolo Touré', 'Ashley Cole', 'Freddie Ljungberg', 'Patrick Vieira', 'Gilberto Silva', 'Robert Pires', 'Dennis Bergkamp', 'Thierry Henry'],
+      'Emirates Era XI': ['David Raya', 'Ben White', 'William Saliba', 'Gabriel Magalhães', 'Jurriën Timber', 'Martin Ødegaard', 'Declan Rice', 'Mikel Merino', 'Bukayo Saka', 'Kai Havertz', 'Gabriel Martinelli']
+    };
+    let currentEra = "Anfield '89";
+    let activeSlot = 1;
+    let placedSlots = {};
+
+    function initLineup() {
+      document.querySelectorAll('.era-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          currentEra = btn.dataset.era;
+          document.querySelectorAll('.era-btn').forEach((b) => {
+            b.className = b === btn
+              ? 'era-btn rounded-xl bg-[#db0007] px-3 py-1.5 text-xs font-extrabold text-white border border-[#facc15] cursor-pointer'
+              : 'era-btn rounded-xl bg-[#190508] px-3 py-1.5 text-xs font-bold text-white border border-[#f5c518]/40 cursor-pointer';
+          });
+          resetLineup();
+        });
+      });
+      renderLineupControls();
+    }
+
+    function renderLineupControls() {
+      const sel = document.getElementById('lineupPlayerSelect');
+      const pool = LINEUP_POOLS[currentEra] || LINEUP_POOLS["Anfield '89"];
+      sel.innerHTML = pool.map((p) => `<option value="${p}">${p}</option>`).join('');
+      document.getElementById('activeSlotLabel').textContent = activeSlot;
+
+      const grid = document.getElementById('pitchSlotsGrid');
+      grid.innerHTML = '';
+      for (let i = 1; i <= 11; i++) {
+        const slotBtn = document.createElement('button');
+        slotBtn.type = 'button';
+        const placed = placedSlots[i];
+        slotBtn.className = i === activeSlot
+          ? 'rounded-xl bg-[#db0007] p-2.5 text-xs font-extrabold text-white border-2 border-[#facc15] cursor-pointer'
+          : 'rounded-xl bg-[#190508]/90 p-2.5 text-xs font-bold text-white border border-white/20 hover:border-[#facc15] cursor-pointer';
+        slotBtn.textContent = placed ? `Slot ${i}: ${placed}` : `Slot ${i}: Tap to select`;
+        slotBtn.addEventListener('click', () => {
+          activeSlot = i;
+          document.getElementById('activeSlotLabel').textContent = activeSlot;
+          renderLineupControls();
+        });
+        grid.appendChild(slotBtn);
+      }
+      document.getElementById('lineupCount').textContent = Object.keys(placedSlots).length;
+    }
+
+    function placeLineupPlayer() {
+      const sel = document.getElementById('lineupPlayerSelect');
+      if (!sel) return;
+      placedSlots[activeSlot] = sel.value;
+      document.getElementById('lineupFeedback').textContent = `Placed ${sel.value} in Slot #${activeSlot} (${currentEra}).`;
+      if (activeSlot < 11) activeSlot += 1;
+      renderLineupControls();
+    }
+
+    function resetLineup() {
+      placedSlots = {};
+      activeSlot = 1;
+      document.getElementById('lineupFeedback').textContent = `Lineup cleared for ${currentEra}.`;
+      renderLineupControls();
+    }
+
+    let shootoutTimer = null;
+    let shootoutTimeLeft = 5.0;
+    let shootoutRunning = false;
+    let shootoutGoals = 0;
+    let goldenShots = 1;
+
+    function startShootoutClock() {
+      clearInterval(shootoutTimer);
+      shootoutTimeLeft = 5.0;
+      shootoutRunning = true;
+      document.getElementById('shootoutClock').textContent = shootoutTimeLeft.toFixed(1);
+      document.getElementById('shootoutStatus').textContent = 'Clock running — tap a spot now!';
+      shootoutTimer = setInterval(() => {
+        shootoutTimeLeft = Math.max(0, shootoutTimeLeft - 0.1);
+        document.getElementById('shootoutClock').textContent = shootoutTimeLeft.toFixed(1);
+        if (shootoutTimeLeft <= 0) {
+          clearInterval(shootoutTimer);
+          shootoutRunning = false;
+          document.getElementById('shootoutStatus').textContent = 'Time up! Press Start 5s Clock to go again.';
+        }
+      }, 100);
+    }
+
+    function takeShot(spot) {
+      if (!shootoutRunning && goldenShots <= 0) {
+        document.getElementById('shootoutStatus').textContent = 'Start the 5s clock first!';
+        return;
+      }
+      if (!shootoutRunning && goldenShots > 0) {
+        goldenShots -= 1;
+        document.getElementById('goldenShotsCount').textContent = goldenShots;
+      }
+      shootoutGoals += 1;
+      document.getElementById('shootoutGoals').textContent = shootoutGoals;
+      document.getElementById('shootoutStatus').textContent = `GOAL into ${spot}! Total goals: ${shootoutGoals}`;
+    }
+
+    function answerBonusTf(val) {
+      if (val === true) {
+        goldenShots += 1;
+        document.getElementById('goldenShotsCount').textContent = goldenShots;
+        document.getElementById('shootoutStatus').textContent = 'Correct! +1 Golden Shot added.';
+      } else {
+        document.getElementById('shootoutStatus').textContent = 'Arsenal finished 2003–04 unbeaten — try True!';
+      }
+    }
+
+    const FK_ZONES = ['Upper-90 Left', 'Top Bin', 'Upper-90 Right'];
+    let fkTarget = 'Top Bin';
+    let fkScore = 0;
+    let fkAttempts = 0;
+
+    function strikeFreeKick(zone) {
+      fkAttempts += 1;
+      document.getElementById('freekickAttempts').textContent = fkAttempts;
+      if (zone === fkTarget) {
+        fkScore += 15;
+        document.getElementById('freekickScore').textContent = fkScore;
+        document.getElementById('freekickFeedback').textContent = `Top corner! ${zone} hit (+15 pts).`;
+      } else {
+        document.getElementById('freekickFeedback').textContent = `Hit ${zone}, target was ${fkTarget}.`;
+      }
+      fkTarget = FK_ZONES[Math.floor(Math.random() * FK_ZONES.length)];
+      document.getElementById('freekickTargetLabel').textContent = fkTarget;
+    }
+
+    function resetFreeKick() {
+      fkScore = 0;
+      fkAttempts = 0;
+      fkTarget = 'Top Bin';
+      document.getElementById('freekickScore').textContent = 0;
+      document.getElementById('freekickAttempts').textContent = 0;
+      document.getElementById('freekickTargetLabel').textContent = fkTarget;
+      document.getElementById('freekickFeedback').textContent = 'Aim for the highlighted target zone!';
+    }
+
+    const MEMORY_PAIRS = ['1886 Woolwich', 'Highbury 1913', '2004 Invincibles', '14 FA Cups'];
+    let memCards = [];
+    let memFlipped = [];
+    let memMatches = 0;
+    let memMoves = 0;
+
+    function initMemoryGame() {
+      memMatches = 0;
+      memMoves = 0;
+      memFlipped = [];
+      document.getElementById('memoryMatches').textContent = 0;
+      document.getElementById('memoryMoves').textContent = 0;
+      const deck = [...MEMORY_PAIRS, ...MEMORY_PAIRS]
+        .map((label, idx) => ({ id: idx, label, matched: false }))
+        .sort(() => Math.random() - 0.5);
+      memCards = deck;
+      renderMemoryGrid();
+    }
+
+    function renderMemoryGrid() {
+      const grid = document.getElementById('memoryGrid');
+      if (!grid) return;
+      grid.innerHTML = '';
+      memCards.forEach((card, idx) => {
+        const isOpen = card.matched || memFlipped.includes(idx);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = isOpen ? card.label : 'Arsenal Crest';
+        btn.className = isOpen
+          ? 'h-24 rounded-2xl bg-[#db0007] p-2 text-xs font-black text-[#facc15] border-2 border-[#facc15] cursor-pointer'
+          : 'h-24 rounded-2xl bg-[#190508] p-2 text-xs font-extrabold text-white border border-[#f5c518]/40 hover:border-[#facc15] cursor-pointer';
+        btn.addEventListener('click', () => handleMemoryFlip(idx));
+        grid.appendChild(btn);
+      });
+    }
+
+    function handleMemoryFlip(idx) {
+      const card = memCards[idx];
+      if (!card || card.matched || memFlipped.includes(idx) || memFlipped.length >= 2) return;
+      memFlipped.push(idx);
+      renderMemoryGrid();
+      if (memFlipped.length === 2) {
+        memMoves += 1;
+        document.getElementById('memoryMoves').textContent = memMoves;
+        const [a, b] = memFlipped;
+        if (memCards[a].label === memCards[b].label) {
+          memCards[a].matched = true;
+          memCards[b].matched = true;
+          memMatches += 1;
+          document.getElementById('memoryMatches').textContent = memMatches;
+          memFlipped = [];
+          renderMemoryGrid();
+        } else {
+          setTimeout(() => {
+            memFlipped = [];
+            renderMemoryGrid();
+          }, 700);
+        }
+      }
+    }
+
+    /* =========================================================================
+       ARSENAL AURA & ATTRIBUTES (NORTH LONDON PLAIN-ENGLISH INTERVIEW)
+       ========================================================================= */
+    const SCOUT_QUESTIONS = [
+      {
+        key: 'position',
+        stepLabel: 'Question 1 of 7 • Your Position',
+        prompt: 'Happy Birthday, Dad—59 and still going strong! Let’s have a proper look at your Sunday football. First off, what position do you usually play—up top grabbing goals, in the middle running things, or holding down the back?',
+        placeholder: 'Type your position (e.g., Central Midfielder, Striker, Centre-Back)...',
+        chips: ['Striker / Centre-Forward', 'Winger', 'Attacking Midfielder', 'Central Midfielder', 'Defensive Midfielder', 'Full-Back', 'Centre-Back', 'Goalkeeper']
+      },
+      {
+        key: 'matches',
+        stepLabel: 'Question 2 of 7 • Games & Minutes',
+        prompt: 'Lovely stuff. How many recent Sunday matches are we looking at, and roughly how many minutes did you get on the pitch in each game?',
+        placeholder: 'e.g. 5 games, about 75 mins each...',
+        chips: ['5 games, ~75 mins each', '1 full 90-minute match', '3 games, ~70 mins each', '8 games, full 90 mins every week']
+      },
+      {
+        key: 'goalsAssists',
+        stepLabel: 'Question 3 of 7 • Goals, Assists & Touch',
+        prompt: 'How many goals and assists have you racked up across those games, and how’s your first touch when lads come flying in to press you?',
+        placeholder: 'e.g. 4 goals, 3 assists, calm first touch...',
+        chips: ['5 goals, 2 assists, clinical finisher', '3 goals, 4 assists, great first touch', '1 goal, 5 assists, love threading passes', '0 goals, 2 assists, rarely lose the ball']
+      },
+      {
+        key: 'setPieces',
+        stepLabel: 'Question 4 of 7 • Corners & Free Kicks',
+        prompt: 'What’s the story on corners and free kicks? Are you whipping them in for the boys, or getting your head on the end of them in the box?',
+        placeholder: 'e.g. Take most corners, scored 1 free kick...',
+        chips: ['Main corner & free-kick taker', 'Whip in ~8 corners a game', 'Attack headers in the box', 'Not really on set-pieces']
+      },
+      {
+        key: 'workRateDiscipline',
+        stepLabel: 'Question 5 of 7 • Tackles, Fouls & Cards',
+        prompt: 'How are you doing on tackles, winning the ball back, and keeping clean with the ref—any fouls or cards worth mentioning?',
+        placeholder: 'e.g. ~12 tackles, 4 fouls, 1 yellow card...',
+        chips: ['15+ tackles, 3 smart fouls, 0 cards', '10 tackles, 5 fouls, 1 yellow card', 'Win loads of second balls, 2 fouls', 'Solid at the back, zero cards']
+      },
+      {
+        key: 'leadershipPresence',
+        stepLabel: 'Question 6 of 7 • Voice & Leadership',
+        prompt: 'Are you vocal out there on a Sunday—organising the back line, shouting to the lads, and keeping everyone’s heads up when it gets scrappy?',
+        placeholder: 'e.g. Loud organiser, keep the lads sorted...',
+        chips: ['Captain / loud organiser on the pitch', 'Keep the backline & shape sorted', 'Lead by example & encourage the lads', 'Quiet and calm, let my feet talk']
+      },
+      {
+        key: 'signatureTrait',
+        stepLabel: 'Question 7 of 7 • Your Best Strength',
+        prompt: 'Last one, Dad: what’s the main thing your teammates always rely on you for when Sunday morning rolls around?',
+        placeholder: 'e.g. Pinpoint passing, finishing, non-stop running...',
+        chips: ['Pinpoint passing & vision', 'Calm finishing in the box', 'Whipped corners & free kicks', 'Non-stop running & pressing', 'Hard tackling & organising']
+      }
+    ];
+
+    let scoutStepIndex = 0;
+    let scoutCollectedAnswers = {};
+
+    function switchScoutMode(mode) {
+      const chatPanel = document.getElementById('scoutChatPanel');
+      const formPanel = document.getElementById('scoutFormPanel');
+      const chatBtn = document.getElementById('scoutModeChatBtn');
+      const formBtn = document.getElementById('scoutModeFormBtn');
+      if (!chatPanel || !formPanel || !chatBtn || !formBtn) return;
+
+      if (mode === 'form') {
+        chatPanel.classList.add('hidden');
+        formPanel.classList.remove('hidden');
+        formBtn.className = 'rounded-2xl bg-gradient-to-r from-[#db0007] to-[#991b1b] px-5 py-3 text-xs sm:text-sm font-black text-white border-2 border-[#facc15] shadow-lg transition cursor-pointer';
+        chatBtn.className = 'rounded-2xl bg-[#190508] px-5 py-3 text-xs sm:text-sm font-black text-white border border-[#f5c518]/50 hover:border-[#facc15] transition cursor-pointer';
+      } else {
+        formPanel.classList.add('hidden');
+        chatPanel.classList.remove('hidden');
+        chatBtn.className = 'rounded-2xl bg-gradient-to-r from-[#db0007] to-[#991b1b] px-5 py-3 text-xs sm:text-sm font-black text-white border-2 border-[#facc15] shadow-lg transition cursor-pointer';
+        formBtn.className = 'rounded-2xl bg-[#190508] px-5 py-3 text-xs sm:text-sm font-black text-white border border-[#f5c518]/50 hover:border-[#facc15] transition cursor-pointer';
+      }
+    }
+
+    function appendScoutMessage(sender, text) {
+      const list = document.getElementById('scoutMessagesList');
+      if (!list) return;
+      const wrapper = document.createElement('div');
+      if (sender === 'ai') {
+        wrapper.className = 'rounded-2xl bg-[#190508] p-4 border border-[#facc15]/45 text-white shadow-sm';
+        wrapper.innerHTML = `
+          <div class="flex items-center gap-2 mb-1.5">
+            <span class="inline-flex h-6 w-6 items-center justify-center rounded-lg bg-[#db0007] text-[10px] font-black text-[#facc15] border border-[#facc15]">AA</span>
+            <span class="text-xs font-black uppercase tracking-wider text-[#facc15]">Arsenal Aura</span>
+          </div>
+          <p class="text-xs sm:text-sm leading-relaxed text-[#fff8e7]">${text}</p>
+        `;
+      } else {
+        wrapper.className = 'ml-auto max-w-xl rounded-2xl bg-[#db0007] p-3.5 border border-[#facc15]/70 text-white shadow-sm';
+        wrapper.innerHTML = `
+          <div class="text-[10px] font-black uppercase tracking-wider text-[#facc15] mb-1">Ped #59</div>
+          <p class="text-xs sm:text-sm font-bold leading-relaxed text-white">${text}</p>
+        `;
+      }
+      list.appendChild(wrapper);
+      list.scrollTop = list.scrollHeight;
+    }
+
+    function renderCurrentScoutPrompt() {
+      const stepEl = document.getElementById('scoutStepIndicator');
+      const chipsEl = document.getElementById('scoutQuickChips');
+      const inputEl = document.getElementById('scoutChatInput');
+      if (!stepEl || !chipsEl || !inputEl) return;
+
+      if (scoutStepIndex >= SCOUT_QUESTIONS.length) {
+        stepEl.textContent = 'All 7 Questions Done • Putting Your Report Together';
+        chipsEl.innerHTML = '';
+        inputEl.placeholder = 'All 7 questions answered! Scroll down to see your report...';
+        return;
+      }
+
+      const q = SCOUT_QUESTIONS[scoutStepIndex];
+      stepEl.textContent = q.stepLabel;
+      inputEl.placeholder = q.placeholder;
+      appendScoutMessage('ai', q.prompt);
+
+      chipsEl.innerHTML = '';
+      q.chips.forEach((chipText) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = chipText;
+        btn.className = 'rounded-xl bg-[#190508] px-3.5 py-2 text-xs font-extrabold text-[#facc15] border border-[#facc15]/50 hover:bg-[#db0007] hover:text-white transition cursor-pointer';
+        btn.addEventListener('click', () => {
+          submitScoutAnswer(chipText);
+        });
+        chipsEl.appendChild(btn);
+      });
+    }
+
+    function initScoutAgent() {
+      resetScoutInterview();
+    }
+
+    function resetScoutInterview() {
+      scoutStepIndex = 0;
+      scoutCollectedAnswers = {};
+      const list = document.getElementById('scoutMessagesList');
+      const report = document.getElementById('scoutReportOutput');
+      const inputEl = document.getElementById('scoutChatInput');
+      if (list) list.innerHTML = '';
+      if (report) report.classList.add('hidden');
+      if (inputEl) inputEl.value = '';
+      renderCurrentScoutPrompt();
+    }
+
+    function handleScoutChatSubmit(event) {
+      event.preventDefault();
+      const inputEl = document.getElementById('scoutChatInput');
+      if (!inputEl) return;
+      const val = inputEl.value.trim();
+      if (!val) return;
+      inputEl.value = '';
+      submitScoutAnswer(val);
+    }
+
+    function submitScoutAnswer(answerText) {
+      if (scoutStepIndex >= SCOUT_QUESTIONS.length) return;
+      const currentQ = SCOUT_QUESTIONS[scoutStepIndex];
+      scoutCollectedAnswers[currentQ.key] = answerText;
+      appendScoutMessage('user', answerText);
+
+      scoutStepIndex += 1;
+      if (scoutStepIndex < SCOUT_QUESTIONS.length) {
+        setTimeout(() => {
+          renderCurrentScoutPrompt();
+        }, 220);
+      } else {
+        const chipsEl = document.getElementById('scoutQuickChips');
+        const stepEl = document.getElementById('scoutStepIndicator');
+        if (chipsEl) chipsEl.innerHTML = '';
+        if (stepEl) stepEl.textContent = 'Complete • Building Your Arsenal Aura Report';
+        appendScoutMessage('ai', 'Spot on, Dad! I’ve got everything I need. Give me a second to match your style to Arsenal players and put together your Sunday tips...');
+        runArsenalAttributesEvaluation(buildProfileFromInterview(scoutCollectedAnswers));
+      }
+    }
+
+    function buildProfileFromInterview(ans) {
+      const pos = (ans.position || 'Central Midfielder').toLowerCase();
+      const ga = (ans.goalsAssists || '').toLowerCase();
+      const sp = (ans.setPieces || '').toLowerCase();
+      const wd = (ans.workRateDiscipline || '').toLowerCase();
+      const ld = (ans.leadershipPresence || '').toLowerCase();
+      const sig = (ans.signatureTrait || '').toLowerCase();
+
+      const engine = (wd.includes('15+') || sig.includes('running') || pos.includes('midfielder') || pos.includes('full-back')) ? 91 : 84;
+      const touch = (ga.includes('first touch') || ga.includes('rarely lose') || sig.includes('passing') || pos.includes('attacking')) ? 93 : 86;
+      const setPiece = (sp.includes('main') || sp.includes('8 corners') || sig.includes('corners')) ? 94 : 80;
+      const darkArts = (wd.includes('smart fouls') || wd.includes('second balls') || pos.includes('centre-back') || pos.includes('defensive')) ? 90 : 82;
+      const leadership = (ld.includes('captain') || ld.includes('loud') || ld.includes('sorted')) ? 95 : 85;
+
+      return {
+        position: ans.position || 'Central Midfielder',
+        matches: ans.matches || '5 games, ~75 mins each',
+        goalsAssists: ans.goalsAssists || '3 goals, 3 assists',
+        setPieces: ans.setPieces || 'Regular corner & free-kick taker',
+        workRateDiscipline: ans.workRateDiscipline || 'Strong tackling, disciplined',
+        leadershipPresence: ans.leadershipPresence || 'Vocal organiser',
+        signatureTrait: ans.signatureTrait || 'Composure and vision',
+        attributes: { engine, touch, setPiece, darkArts, leadership }
+      };
+    }
+
+    function handleQuickFormSubmit(event) {
+      event.preventDefault();
+      const profile = {
+        position: document.getElementById('sfPosition')?.value || 'Attacking Midfielder',
+        matches: document.getElementById('sfMatches')?.value || '5 games, ~75 mins each',
+        goalsAssists: `${document.getElementById('sfGoals')?.value || 0} goals, ${document.getElementById('sfAssists')?.value || ''}`,
+        setPieces: document.getElementById('sfSetPieces')?.value || '',
+        shots: document.getElementById('sfShots')?.value || '',
+        workRateDiscipline: `${document.getElementById('sfTackles')?.value || ''}; ${document.getElementById('sfFouls')?.value || ''}`,
+        leadershipPresence: `Rated ${document.getElementById('attrLeadership')?.value || 90}/99`,
+        signatureTrait: document.getElementById('sfSignature')?.value || '',
+        attributes: {
+          engine: Number(document.getElementById('attrEngine')?.value || 86),
+          touch: Number(document.getElementById('attrTouch')?.value || 90),
+          setPiece: Number(document.getElementById('attrSetPiece')?.value || 91),
+          darkArts: Number(document.getElementById('attrDarkArts')?.value || 84),
+          leadership: Number(document.getElementById('attrLeadership')?.value || 92)
+        }
+      };
+      runArsenalAttributesEvaluation(profile);
+    }
+
+    function generateLocalArsenalDossier(profile) {
+      const pos = profile.position.toLowerCase();
+      const attrs = profile.attributes;
+
+      let modernTwin = 'Martin Ødegaard';
+      let modernWhy = 'You link play nicely in tight spaces, keep the ball moving for the boys around you, and spot a pass before others see it.';
+      let legendTwin = 'Dennis Bergkamp';
+      let legendWhy = 'Your first touch buys you time on a Sunday pitch and you read the game early so you’re never rushed.';
+      let roleTag = 'North London Playmaker';
+      let matchPct = 94;
+
+      if (pos.includes('striker') || pos.includes('forward')) {
+        modernTwin = 'Kai Havertz & Viktor Gyökeres';
+        modernWhy = 'You keep centre-halves busy all morning, hold the ball up well, and get into the right spots when a ball drops in the box.';
+        legendTwin = 'Thierry Henry & Ian Wright';
+        legendWhy = 'Sharp runs off the shoulder and proper striker’s instincts when a chance opens up.';
+        roleTag = 'Sunday League Fox-in-the-Box';
+        matchPct = 95;
+      } else if (pos.includes('winger')) {
+        modernTwin = 'Bukayo Saka';
+        modernWhy = 'Happy to take your man on, cut inside or whip a ball in, and make things happen on the flank.';
+        legendTwin = 'Robert Pires';
+        legendWhy = 'Smooth on the ball, clever little exchanges around the box, and cool heads in front of goal.';
+        roleTag = 'Wide Threat';
+        matchPct = 94;
+      } else if (pos.includes('defensive') || (pos.includes('central') && attrs.engine >= 88 && attrs.darkArts >= 86)) {
+        modernTwin = 'Declan Rice';
+        modernWhy = 'You get through plenty of graft, step in to break up attacks, and carry the team forward when legs start going.';
+        legendTwin = 'Patrick Vieira';
+        legendWhy = 'Big presence in the middle—winning loose balls and setting the tone for the rest of the side.';
+        roleTag = 'Midfield Engine';
+        matchPct = 96;
+      } else if (pos.includes('centre-back') || pos.includes('full-back')) {
+        modernTwin = 'William Saliba & Gabriel Magalhães';
+        modernWhy = 'Calm when passing out, tough in a challenge, and switched on to keep the back line organised.';
+        legendTwin = 'Tony Adams';
+        legendWhy = 'Proper old-school standards—talking the lads through the game and putting your foot in when it counts.';
+        roleTag = 'Backline Organiser';
+        matchPct = 95;
+      } else if (pos.includes('goalkeeper')) {
+        modernTwin = 'David Raya';
+        modernWhy = 'Quick off your line to deal with balls into the box and sharp with your kicking to start attacks.';
+        legendTwin = 'David Seaman';
+        legendWhy = 'Safe pair of hands and calm authority when the penalty area gets busy.';
+        roleTag = 'Last Line of Defence';
+        matchPct = 94;
+      }
+
+      const verdictQuote = `At 59, Dad (#59) still brings proper Arsenal spirit to Sunday football—blending ${modernTwin.split('&')[0].trim()}’s game smarts with ${legendTwin.split('&')[0].trim()}’s class. Happy 59th birthday, Dad!`;
+
+      const elevateTips = [
+        `<strong>Make your corners &amp; free kicks count (${attrs.setPiece}/99):</strong> Put consistent pace and whip into the area just in front of the keeper so the lads can attack it cleanly.`,
+        `<strong>Pace your running (${attrs.engine}/99):</strong> Let the ball do a bit of the work early on so you’ve still got plenty left in the tank for the last twenty minutes.`,
+        `<strong>Use tidy one-twos (${attrs.touch}/99):</strong> Quick short passes around heavy challenges keep you safe and open up space.`
+      ];
+
+      const unlockTips = [
+        `<strong>Cover the gap when full-backs push on:</strong> Stepping in a few yards early stops quick counter-attacks before they get going.`,
+        `<strong>Drift to the back post on crosses:</strong> When play goes down the other side, sneaking in at the back stick often leaves a simple finish.`,
+        `<strong>Call a simple press cue:</strong> Getting two mates to step up together when a defender takes a heavy touch wins the ball higher up.`
+      ];
+
+      return {
+        matchPct,
+        roleTag,
+        modernTwin,
+        modernWhy,
+        legendTwin,
+        legendWhy,
+        verdictQuote,
+        attributes: attrs,
+        elevateTips,
+        unlockTips
+      };
+    }
+
+    function runArsenalAttributesEvaluation(profile) {
+      const loading = document.getElementById('scoutLoadingBox');
+      const output = document.getElementById('scoutReportOutput');
+      if (loading) loading.classList.remove('hidden');
+      if (output) output.classList.add('hidden');
+
+      setTimeout(() => {
+        const dossier = generateLocalArsenalDossier(profile);
+        renderArsenalAttributesReport(dossier);
+        if (loading) loading.classList.add('hidden');
+        if (output) {
+          output.classList.remove('hidden');
+          output.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }, 400);
+    }
+
+    function renderArsenalAttributesReport(dossier) {
+      document.getElementById('scoutMatchBadge').textContent = `${dossier.matchPct}% Arsenal Style Match`;
+      document.getElementById('scoutRoleTag').textContent = dossier.roleTag;
+      document.getElementById('scoutModernTwin').textContent = dossier.modernTwin;
+      document.getElementById('scoutModernWhy').textContent = dossier.modernWhy;
+      document.getElementById('scoutLegendTwin').textContent = dossier.legendTwin;
+      document.getElementById('scoutLegendWhy').textContent = dossier.legendWhy;
+      document.getElementById('scoutVerdictQuote').textContent = dossier.verdictQuote;
+
+      const barsWrap = document.getElementById('scoutBarsContainer');
+      if (barsWrap) {
+        const rows = [
+          { label: 'Engine & Work Rate', val: dossier.attributes.engine, ref: 'Declan Rice: 94' },
+          { label: 'First Touch & Composure', val: dossier.attributes.touch, ref: 'Martin Ødegaard: 95' },
+          { label: 'Set-Piece Delivery', val: dossier.attributes.setPiece, ref: 'Bukayo Saka: 93' },
+          { label: 'Dark Arts & Grit', val: dossier.attributes.darkArts, ref: 'Ben White & Gabriel: 92' },
+          { label: 'Leadership & Vocal Presence', val: dossier.attributes.leadership, ref: 'Tony Adams: 96' }
+        ];
+        barsWrap.innerHTML = rows.map((r) => `
+          <div class="rounded-2xl bg-[#190508] p-3.5 border border-white/10">
+            <div class="flex flex-wrap items-center justify-between gap-1 text-xs font-extrabold">
+              <span class="text-[#facc15]">${r.label}</span>
+              <span class="text-white">Ped: <strong class="text-[#facc15]">${r.val}</strong>/99 <span class="text-white/55">(${r.ref})</span></span>
+            </div>
+            <div class="mt-2 h-3 w-full overflow-hidden rounded-full bg-black/70 border border-white/15">
+              <div class="h-full rounded-full bg-gradient-to-r from-[#db0007] via-[#ef4444] to-[#facc15]" style="width: ${r.val}%"></div>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      const elevateEl = document.getElementById('scoutElevateList');
+      if (elevateEl) {
+        elevateEl.innerHTML = dossier.elevateTips.map((t) => `<li class="rounded-xl bg-[#190508] p-3 border border-white/10">• ${t}</li>`).join('');
+      }
+
+      const unlockEl = document.getElementById('scoutUnlockList');
+      if (unlockEl) {
+        unlockEl.innerHTML = dossier.unlockTips.map((t) => `<li class="rounded-xl bg-[#190508] p-3 border border-white/10">• ${t}</li>`).join('');
+      }
+
+      const threadEl = document.getElementById('scoutFollowUpThread');
+      if (threadEl) threadEl.innerHTML = '';
+    }
+
+    function handleScoutFollowUpSubmit(event) {
+      event.preventDefault();
+      const input = document.getElementById('scoutFollowUpInput');
+      if (!input) return;
+      const q = input.value.trim();
+      if (!q) return;
+      input.value = '';
+      askScoutFollowUp(q);
+    }
+
+    function askScoutFollowUp(question) {
+      const thread = document.getElementById('scoutFollowUpThread');
+      if (!thread) return;
+
+      const userBubble = document.createElement('div');
+      userBubble.className = 'ml-auto max-w-xl rounded-2xl bg-[#db0007] p-3 text-xs sm:text-sm font-bold text-white border border-[#facc15]/60';
+      userBubble.textContent = `Dad: ${question}`;
+      thread.appendChild(userBubble);
+
+      const lower = question.toLowerCase();
+      let reply = 'Keep looking up early before the pass comes to you, Dad—knowing where your next ball goes saves your legs and keeps you ahead of the game.';
+
+      if (lower.includes('corner') || lower.includes('free kick') || lower.includes('set-piece')) {
+        reply = 'On Sunday corners and free kicks, aim for clean whip and good height rather than smashing it flat—a ball fizzed into that six-yard / penalty-spot area is a nightmare for keepers and defenders.';
+      } else if (lower.includes('card') || lower.includes('foul') || lower.includes('smart')) {
+        reply = 'Use your body cleanly, stay on your feet where you can, and keep any tactical nudge away from the edge of your own box so you don’t hand away free kicks or pick up a booking.';
+      } else if (lower.includes('warm-up') || lower.includes('10-min') || lower.includes('warm up')) {
+        reply = 'Keep it simple for 10 minutes: a brisk walk and light jog to get warm, gentle leg swings and hip openers, then a few crisp passes so your touch is sharp from the first whistle.';
+      }
+
+      const aiBubble = document.createElement('div');
+      aiBubble.className = 'rounded-2xl bg-[#190508] p-3.5 text-xs sm:text-sm leading-relaxed text-[#fff8e7] border border-[#facc15]/45';
+      aiBubble.innerHTML = `<strong class="text-[#facc15]">Arsenal Aura:</strong> ${reply}`;
+      thread.appendChild(aiBubble);
+    }
+
+    /* =========================================================================
+       INITIALIZATION & GLOBAL DELEGATION
+       ========================================================================= */
+    function initAllAppFeatures() {
+      const openBtn = document.getElementById('openBurgerBtn');
+      const closeBtn = document.getElementById('closeBurgerBtn');
+      const backdrop = document.getElementById('burgerBackdrop');
+      const replayBtn = document.getElementById('replayBirthdayBtn');
+
+      if (openBtn && !openBtn.dataset.bound) {
+        openBtn.addEventListener('click', openDrawer);
+        openBtn.dataset.bound = 'true';
+      }
+      if (closeBtn && !closeBtn.dataset.bound) {
+        closeBtn.addEventListener('click', closeDrawer);
+        closeBtn.dataset.bound = 'true';
+      }
+      if (backdrop && !backdrop.dataset.bound) {
+        backdrop.addEventListener('click', closeDrawer);
+        backdrop.dataset.bound = 'true';
+      }
+      if (replayBtn && !replayBtn.dataset.bound) {
+        replayBtn.addEventListener('click', replayBirthdaySplash);
+        replayBtn.dataset.bound = 'true';
+      }
+
+      if (!document.body.dataset.delegatedClicks) {
+        document.body.addEventListener('click', (event) => {
+          const navTarget = event.target.closest('[data-nav-view]');
+          if (navTarget) {
+            event.preventDefault();
+            navigateToView(navTarget.getAttribute('data-nav-view'));
+            return;
+          }
+
+          const audioTab = event.target.closest('.audio-tab-btn');
+          if (audioTab) {
+            event.preventDefault();
+            renderAudioEpisode(audioTab.getAttribute('data-audio-topic'));
+            return;
+          }
+
+          const arcadeTab = event.target.closest('.arcade-tab-btn');
+          if (arcadeTab) {
+            event.preventDefault();
+            switchArcadeGame(arcadeTab.getAttribute('data-arcade-game'));
+            return;
+          }
+
+          const speakBtn = event.target.closest('[data-speak-note]');
+          if (speakBtn) {
+            event.preventDefault();
+            speakTextSequence(speakBtn.getAttribute('data-speak-note'), 'Arsenal Academy Note');
+          }
+        });
+        document.body.dataset.delegatedClicks = 'true';
+      }
+
+      if (!window.__birthdayResizeBound) {
+        window.addEventListener('resize', () => {
+          resizePoppersCanvas();
+          if (isSplashActive()) {
+            renderSplashRibbons();
+          }
+        });
+        window.__birthdayResizeBound = true;
+      }
+
+      renderAudioEpisode('Title Charge');
+      filterAlerts('ALL');
+      initAlphabet();
+      renderTriviaQuestion();
+      renderGoonerRound();
+      initLineup();
+      initMemoryGame();
+      initScoutAgent();
+
+      triggerCelebrationBurst();
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initAllAppFeatures);
+    } else {
+      initAllAppFeatures();
+    }
+  </script>
+</body>
+</html>
